@@ -23,7 +23,7 @@ function Header() {
         }
     }, [])
     return (<>
-        <div className="hidden w-full bg-header border-b border-header-border shadow-sm font-sans lg:flex flex-col items-center justify-around pb-5">
+        <header className="h-[150px] hidden w-full bg-header border-b border-header-border shadow-sm font-sans lg:flex flex-col items-center justify-around pb-5">
             <div className="w-[60%] h-[80px] flex items-center justify-around">
                 <img
                     src="../../public/images/izetlogo.png"
@@ -57,9 +57,9 @@ function Header() {
                     <Link to="/urunler" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >KAMPANYALAR</Link>
                 </nav>
             </div>
-        </div>
+        </header>
         {/* mobile screen */}
-        <div className=" w-full h-[80px] bg-header border-b border-header-border shadow-sm font-sans lg:hidden flex items-center justify-between px-4 py-3">
+        <header className=" w-full h-[80px] bg-header border-b border-header-border shadow-sm font-sans lg:hidden flex items-center justify-between px-4 py-3">
             <CiMenuBurger onClick={() => setToggleMenu(true)} className="cursor-pointer text-[25px] " />
             <div>
                 <img
@@ -120,7 +120,7 @@ function Header() {
                     </div>
                 </nav>
             </div>
-        </div>
+        </header>
     </>
     );
 }
