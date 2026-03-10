@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 function footer() {
     return (<>
         <footer className="bg-[#000000] w-screen min-h-[250px] pb-20 flex flex-col gap-2 sm:gap-4 ">
-            <div className="flex flex-col sm:flex-col items-center w-[60%] justify-between mx-auto min-h-[140px]  ">
+            <div className="flex flex-col sm:flex-row items-center w-[60%] justify-between mx-auto min-h-[140px]  ">
                 <img src="../../public/images/izetlogo.png" alt="İzet Elektrik Logo" className="w-[200px] h-[100px] object-cover" />
                 <div className="flex items-center justify-center gap-2 mt-4">
                     <p className="text-white  sm:text-[25px] ">Bizi Takip Edin</p>
