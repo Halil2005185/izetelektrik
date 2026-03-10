@@ -23,13 +23,15 @@ function Header() {
         }
     }, [])
     return (<>
-        <header className="h-[150px] hidden w-full bg-header border-b border-header-border shadow-sm font-sans lg:flex flex-col items-center justify-around pb-5">
+        <header className="h-[150px] hidden w-full bg-header border-b border-header-border shadow-sm font-sans lg:flex flex-col items-center justify-around pb-5 z-[150]">
             <div className="w-[60%] h-[80px] flex items-center justify-around">
-                <img
-                    src="../../public/images/izetlogo.png"
-                    alt="İzet Elektrik Logo"
-                    className="w-[150px] object-cover"
-                />
+                <Link to={"/"}>
+                    <img
+                        src="../../public/images/izetlogo.png"
+                        alt="İzet Elektrik Logo"
+                        className="w-[150px] object-cover"
+                    />
+                </Link>
                 <form className="w-[70%] flex items-center gap-4">
                     <div className="relative w-full flex items-center">
                         <CiSearch className="absolute left-3 text-muted text-lg" />
@@ -49,7 +51,7 @@ function Header() {
             </div>
             <div className="flex items-center justify-center w-full ">
                 <nav className=" flex items-center justify-start gap-8 mx-auto">
-                    <Link to="/urunler" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >AVİZELER</Link>
+                    <Link to="/avizeler" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >AVİZELER</Link>
                     <Link to="/urunler" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >GALERİ BOŞLUĞU AVİZELERİ</Link>
                     <Link to="/urunler" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >APLİKLER</Link>
                     <Link to="/urunler" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >MASA LAMBALARI</Link>
@@ -59,7 +61,7 @@ function Header() {
             </div>
         </header>
         {/* mobile screen */}
-        <header className=" w-full h-[80px] bg-header border-b border-header-border shadow-sm font-sans lg:hidden flex items-center justify-between px-4 py-3">
+        <header className="z-[150] w-full h-[80px] bg-header border-b border-header-border shadow-sm font-sans lg:hidden flex items-center justify-between px-4 py-3">
             <CiMenuBurger onClick={() => setToggleMenu(true)} className="cursor-pointer text-[25px] " />
             <div>
                 <img
@@ -70,7 +72,7 @@ function Header() {
             </div>
             <CiSearch className="cursor-pointer text-[20px] " />
             {/* menu for mobile */}
-            <div ref={refMenu} className={`${toggleMenu ? 'left-0' : 'left-[-100%]'} transition-all duration-150 bottom-0 fixed h-screen w-[80%] sm:w-[35%] md:w-[40%] bg-[#eee] py-4`}>
+            <div ref={refMenu} className={`${toggleMenu ? 'left-0' : 'left-[-100%]'} z-[150] transition-all duration-150 bottom-0 fixed h-screen w-[80%] sm:w-[35%] md:w-[40%] bg-[#eee] py-4`}>
                 <div className="flex items-center justify-between gap-2 w-full shadow-md pr-2 py-2">
                     <input className="w-[90%] bg-transparent focus:outline-none px-3 py-1 focus:border-r-[1px] border-[var(--border-menu-color)] " type="search" placeholder="Ürünleri ara" />
                     <CiSearch className="cursor-pointer text-[20px] " />
@@ -86,7 +88,7 @@ function Header() {
                 <nav className="flex flex-col items-start justify-start h-screen ">
                     <div className="flex flex-col items-start justify-start gap-0 w-full">
                         <div className="h-[50px] flex items-center justify-between border-b-[1px] border-t-[1px] border-[var(--border-menu-color)]  w-full">
-                            <Link to="/urunler" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150 pl-2">AVİZELER</Link>
+                            <Link to="/avizeler" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150 pl-2">AVİZELER</Link>
                             <div onClick={() => setShowAvizeMenu(!showAvizeMenu)} className={`${showAvizeMenu ? " bg-[var(--nav-active)]" : ""} transition-all duration-150 flex items-center justify-center w-[50px] text-[25px] border-x-[1px]  border-[var(--border-menu-color)] h-full`}>
                                 <MdOutlineKeyboardArrowRight className={`${showAvizeMenu ? "rotate-90 text-white" : "rotate-0"} transition-all duration-150`} />
                             </div>
