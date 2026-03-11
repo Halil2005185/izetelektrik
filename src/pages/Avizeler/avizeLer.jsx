@@ -1,5 +1,5 @@
 import CardList from "../../components/Card/cardList";
-import Pagination from "../../components/Pagination/pagonation";
+import Pagination from "../../components/Pagination/pagination";
 const postData = [
     {
         id: 1,
@@ -33,7 +33,7 @@ function Avizeler() {
         <div className="min-h-screen bg-bg text-body font-sans">
             <h2 className="text-[30px] font-display font-bold text-center py-10">AVİZELER</h2>
             <CardList postData={postData} />
-            <Pagination/>
+            <Pagination />
         </div>
     )
 }

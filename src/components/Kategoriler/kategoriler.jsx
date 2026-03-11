@@ -1,64 +1,95 @@
-function kategoriler() {
-    return <section className="w-[80%] mx-auto py-8 flex flex-col gap-2 " >
-        <h2 className="font-bold text-[30px] " >Kategoriler</h2>
-        <p className="text-[14px] text-[var(--color-text-gray)] " >Ne Taksak Yakışıyor</p>
-        <div className="flex items-center justify-center gap-4 flex-wrap transition-all duration-150 " >
-            {/* AVIZE CARD */}
-            <div className="hover:bg-black rounded-md relative " >
-                <img src="../../public/images/avize.webp" alt="" className="w-[260px] h-[394px] object-cover rounded-md hover:opacity-80 " />
-                <div className="w-[90%] left-[50%] -translate-x-[50%] absolute bottom-2 flex gap-2">
-                    <img src="../../public/images/avizeIcon.png" alt="" className="w-[50px]" />
-                    <div className="flex flex-col gap-1" >
-                        <p className="text-white font-bold">Avizeler</p>
-                        <p className="text-white">Klasik / Modern</p>
-                    </div>
-                </div>
+import { Link } from "react-router-dom";
+
+const categories = [
+    {
+        slug: "avizeler",
+        to: "/avizeler",
+        label: "Avizeler",
+        sub: "Klasik / Modern",
+        image: "../../public/images/avize.webp",
+        icon: "../../public/images/avizeIcon.png",
+    },
+    {
+        slug: "aplikler",
+        to: "/aplikler",
+        label: "Aplikler",
+        sub: "Duvar Aydınlatma",
+        image: "../../public/images/aplik-duvar.webp",
+        icon: "../../public/images/apliklerIcon.png",
+    },
+    {
+        slug: "lambaderler",
+        to: "/lamaderler",
+        label: "Lambaderler",
+        sub: "Modern Tasarım",
+        image: "../../public/images/Lambader.webp",
+        icon: "../../public/images/lambaderIcon.png",
+    },
+    {
+        slug: "toplu-avize",
+        to: "/avizeler",
+        label: "Toplu Avizeler",
+        sub: "Klasik / Modern",
+        image: "../../public/images/topluAvize.webp",
+        icon: "../../public/images/plafonyerIcon.png",
+    },
+    {
+        slug: "sarkit-avize",
+        to: "/tekli-sarkitlar",
+        label: "Sarkit Avizeler",
+        sub: "Tekli / Çoklu",
+        image: "../../public/images/sarkitAvize.webp",
+        icon: "../../public/images/tekliIcon.png",
+    },
+];
+
+function Kategoriler() {
+    return (
+        <section className="w-[90%] max-w-[1280px] mx-auto py-16">
+            {/* Section Header */}
+            <div className="mb-10">
+                <p className="text-primary font-semibold text-sm tracking-widest uppercase mb-1">Koleksiyonlar</p>
+                <h2 className="font-display font-bold text-3xl text-heading leading-tight">Kategoriler</h2>
+                <p className="text-muted text-sm mt-1">Ne Taksak Yakışıyor</p>
             </div>
-            {/* APLİK DUVAR CARD */}
-            <div className="hover:bg-black rounded-md relative " >
-                <img src="../../public/images/aplik-duvar.webp" alt="" className="w-[260px] h-[394px] object-cover rounded-md hover:opacity-80 " />
-                <div className="w-[90%] left-[50%] -translate-x-[50%] absolute bottom-2 flex gap-2">
-                    <img src="../../public/images/apliklerIcon.png" alt="" className="w-[50px]" />
-                    <div className="flex flex-col gap-1" >
-                        <p className="text-white font-bold">Aplik</p>
-                        <p className="text-white">Klasik / Modern</p>
-                    </div>
-                </div>
+
+            {/* Grid */}
+            <div className="flex flex-wrap justify-center gap-4">
+                {categories.map((cat) => (
+                    <Link
+                        key={cat.slug}
+                        to={cat.to}
+                        className="group relative w-[240px] h-[370px] rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1"
+                    >
+                        <img
+                            src={cat.image}
+                            alt={cat.label}
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        {/* Gradient overlay */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+
+                        {/* Content */}
+                        <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end gap-3">
+                            <div className="bg-white/15 backdrop-blur-sm rounded-xl p-1.5 shrink-0">
+                                <img src={cat.icon} alt="" className="w-[36px] h-[36px] object-contain" />
+                            </div>
+                            <div>
+                                <p className="text-white font-bold text-base leading-tight">{cat.label}</p>
+                                <p className="text-white/70 text-xs mt-0.5">{cat.sub}</p>
+                            </div>
+                        </div>
+
+                        {/* Hover badge */}
+                        <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                            <span className="bg-primary text-white text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-full uppercase">
+                                İncele →
+                            </span>
+                        </div>
+                    </Link>
+                ))}
             </div>
-            {/* LAMBADER CARD */}
-            <div className="hover:bg-black rounded-md relative " >
-                <img src="../../public/images/Lambader.webp" alt="" className="w-[260px] h-[394px] object-cover rounded-md hover:opacity-80 " />
-                <div className="w-[90%] left-[50%] -translate-x-[50%] absolute bottom-2 flex gap-2">
-                    <img src="../../public/images/lambaderIcon.png" alt="" className="w-[50px]" />
-                    <div className="flex flex-col gap-1" >
-                        <p className="text-white font-bold">Lambader</p>
-                        <p className="text-white">Klasik / Modern</p>
-                    </div>
-                </div>
-            </div>
-            {/* TOPLU AVIZE CARD */}
-            <div className="hover:bg-black rounded-md relative " >
-                <img src="../../public/images/topluAvize.webp" alt="" className="w-[260px] h-[394px] object-cover rounded-md hover:opacity-80 " />
-                <div className="w-[90%] left-[50%] -translate-x-[50%] absolute bottom-2 flex gap-2">
-                    <img src="../../public/images/plafonyerIcon.png" alt="" className="w-[50px]" />
-                    <div className="flex flex-col gap-1" >
-                        <p className="text-white font-bold">Toplu Avizeler</p>
-                        <p className="text-white">Klasik / Modern</p>
-                    </div>
-                </div>
-            </div>
-                {/* SARKIT AVIZE CARD */}
-            <div className="hover:bg-black rounded-md relative " >
-                <img src="../../public/images/sarkitAvize.webp" alt="" className="w-[260px] h-[394px] object-cover rounded-md hover:opacity-80 " />
-                <div className="w-[90%] left-[50%] -translate-x-[50%] absolute bottom-2 flex gap-2">
-                    <img src="../../public/images/tekliIcon.png" alt="" className="w-[50px]" />
-                    <div className="flex flex-col gap-1" >
-                        <p className="text-white font-bold">Sarkit Avizeler</p>
-                        <p className="text-white">Klasik / Modern</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
+    );
 }
-export default kategoriler;
+export default Kategoriler;

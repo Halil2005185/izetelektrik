@@ -1,52 +1,118 @@
-import { FaWhatsapp } from "react-icons/fa6";
+import { FaWhatsapp, FaInstagram, FaFacebook } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 
-function footer() {
-    return (<>
-        <footer className="bg-[#000000] w-screen min-h-[250px] pb-20 flex flex-col gap-2 sm:gap-4 ">
-            <div className="flex flex-col sm:flex-row items-center w-[60%] justify-between mx-auto min-h-[140px]  ">
-                <img src="../../public/images/izetlogo.png" alt="İzet Elektrik Logo" className="w-[200px] h-[100px] object-cover" />
-                <div className="flex items-center justify-center gap-2 mt-4">
-                    <p className="text-white  sm:text-[25px] ">Bizi Takip Edin</p>
-                    <div className="text-white ring-1 ring-white rounded-full sm:text-[30px] size-10 sm:size-[50px] flex items-center justify-center mt-2 cursor-pointer">
-                        <FaWhatsapp />
+function Footer() {
+    return (
+        <footer className="bg-footer text-footer-text font-sans">
+            {/* Top bar */}
+            <div className="border-b border-footer-border">
+                <div className="max-w-[1280px] mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <Link to="/">
+                        <img
+                            src="../../public/images/izetlogo.png"
+                            alt="İzet Elektrik Logo"
+                            className="w-[160px] h-[80px] object-contain brightness-90 contrast-125"
+                        />
+                    </Link>
+                    <div className="flex items-center gap-4">
+                        <p className="text-footer-muted text-sm">Bizi Takip Edin</p>
+                        <a
+                            href="#"
+                            className="w-10 h-10 flex items-center justify-center rounded-full border border-footer-border text-footer-text hover:bg-primary hover:border-primary hover:text-white transition-all duration-200 text-lg"
+                            aria-label="WhatsApp"
+                        >
+                            <FaWhatsapp />
+                        </a>
+                        <a
+                            href="#"
+                            className="w-10 h-10 flex items-center justify-center rounded-full border border-footer-border text-footer-text hover:bg-primary hover:border-primary hover:text-white transition-all duration-200 text-lg"
+                            aria-label="Instagram"
+                        >
+                            <FaInstagram />
+                        </a>
+                        <a
+                            href="#"
+                            className="w-10 h-10 flex items-center justify-center rounded-full border border-footer-border text-footer-text hover:bg-primary hover:border-primary hover:text-white transition-all duration-200 text-lg"
+                            aria-label="Facebook"
+                        >
+                            <FaFacebook />
+                        </a>
                     </div>
                 </div>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 w-[80%] mx-auto gap-10 ">
-                <div className="flex flex-col gap-2 items-center sm:items-start">
-                    <h3 className="text-white font-bold text-[20px] ">Kurumsal</h3>
-                    <div className="flex flex-col items-start justify-start gap-2 mt-2">
-                        <Link to="/hakkimizda" className="text-sm text-[var(--color-text-gray)] cursor-pointer hover:text-nav-hover transition-colors duration-150" >Hakkımızda</Link>
-                        <Link to="/hakkimizda" className="text-sm text-[var(--color-text-gray)] cursor-pointer hover:text-nav-hover transition-colors duration-150" >Mağazalar</Link>
-                        <Link to="/hakkimizda" className="text-sm text-[var(--color-text-gray)] cursor-pointer hover:text-nav-hover transition-colors duration-150" >İletişim</Link>
-                        <Link to="/hakkimizda" className="text-sm text-[var(--color-text-gray)] cursor-pointer hover:text-nav-hover transition-colors duration-150" >E-Katalog</Link>
-                    </div>
+
+            {/* Links */}
+            <div className="max-w-[1280px] mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-10">
+                <div>
+                    <h3 className="text-white font-bold text-sm tracking-widest uppercase mb-4">Kurumsal</h3>
+                    <ul className="flex flex-col gap-2.5">
+                        {["Hakkımızda", "Mağazalar", "İletişim", "E-Katalog"].map((item) => (
+                            <li key={item}>
+                                <Link to="/hakkimizda" className="text-sm text-footer-muted hover:text-footer-link transition-colors duration-150">
+                                    {item}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
-                <div className="flex flex-col gap-2 items-center sm:items-start">
-                    <h3 className="text-white font-bold text-[20px] ">Kategoriler</h3>
-                    <nav className=" flex flex-col items-center sm:items-start gap-2">
-                        <Link to="/urunler" className="text-sm font-semibold text-[var(--color-text-gray)] tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >AVİZELER</Link>
-                        <Link to="/urunler" className="text-sm font-semibold text-[var(--color-text-gray)] tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >GALERİ BOŞLUĞU AVİZELERİ</Link>
-                        <Link to="/urunler" className="text-sm font-semibold text-[var(--color-text-gray)] tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >APLİKLER</Link>
-                        <Link to="/urunler" className="text-sm font-semibold text-[var(--color-text-gray)] tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >MASA LAMBALARI</Link>
-                        <Link to="/urunler" className="text-sm font-semibold text-[var(--color-text-gray)] tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >TEKLİ SARKITLAR</Link>
-                        <Link to="/urunler" className="text-sm font-semibold text-[var(--color-text-gray)] tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >KAMPANYALAR</Link>
-                    </nav>
+
+                <div>
+                    <h3 className="text-white font-bold text-sm tracking-widest uppercase mb-4">Kategoriler</h3>
+                    <ul className="flex flex-col gap-2.5">
+                        {[
+                            { label: "Avizeler", to: "/avizeler" },
+                            { label: "Galeri Boşluğu", to: "/galeri-boslugu-avize" },
+                            { label: "Aplikler", to: "/aplikler" },
+                            { label: "Masa Lambaları", to: "/masa-lampasi" },
+                            { label: "Tekli Sarkıtlar", to: "/tekli-sarkitlar" },
+                            { label: "Kampanyalar", to: "/kampanyalar" },
+                        ].map((link) => (
+                            <li key={link.label}>
+                                <Link to={link.to} className="text-sm text-footer-muted hover:text-footer-link transition-colors duration-150">
+                                    {link.label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
-                <div className="flex flex-col gap-2 items-center sm:items-start">
-                    <h3 className="text-white font-bold text-[20px] ">Önemli Bilgiler</h3>
-                    <nav className="flex flex-col justify-center gap-2" >
-                        <Link to="/gizlilik" className="text-sm text-[var(--color-text-gray)] tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >Gizlilik Politikası</Link>
-                        <Link to="/kullanim" className="text-sm text-[var(--color-text-gray)] tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >Kullanım Koşulları</Link>
-                    </nav>
+
+                <div>
+                    <h3 className="text-white font-bold text-sm tracking-widest uppercase mb-4">Önemli Bilgiler</h3>
+                    <ul className="flex flex-col gap-2.5">
+                        {[
+                            { label: "Gizlilik Politikası", to: "/gizlilik" },
+                            { label: "Kullanım Koşulları", to: "/kullanim" },
+                        ].map((link) => (
+                            <li key={link.label}>
+                                <Link to={link.to} className="text-sm text-footer-muted hover:text-footer-link transition-colors duration-150">
+                                    {link.label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
-                <div className="text-white font-bold text-[22px] flex flex-col gap-2 items-center sm:items-start" >
-                    <h2>Bize Ulaşın</h2>
-                    <p>444 4 750</p>
+
+                <div>
+                    <h3 className="text-white font-bold text-sm tracking-widest uppercase mb-4">Bize Ulaşın</h3>
+                    <p className="text-footer-link font-bold text-xl mb-1">444 4 750</p>
+                    <p className="text-footer-muted text-sm">Hafta içi 09:00 – 18:00</p>
+                    <a
+                        href="tel:4444750"
+                        className="inline-block mt-4 bg-primary hover:bg-primary-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors duration-200"
+                    >
+                        Hemen Ara
+                    </a>
+                </div>
+            </div>
+
+            {/* Bottom bar */}
+            <div className="border-t border-footer-border">
+                <div className="max-w-[1280px] mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+                    <p className="text-footer-muted text-xs">© 2024 İzet Elektrik. Tüm hakları saklıdır.</p>
+                    <p className="text-footer-muted text-xs">Aydınlatma & Dekorasyon Uzmanı</p>
                 </div>
             </div>
         </footer>
-    </>)
+    );
 }
-export default footer;
+export default Footer;
