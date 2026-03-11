@@ -12,6 +12,10 @@ import Plafonyerler from "./pages/Plafonyerler/plafonyerler";
 import AdminLogin from "./pages/Admin/adminLogin";
 import Kampanyalar from "./pages/Kampanyalar/kampanyalar";
 import AdminMain from "./pages/Admin/adminMain";
+import TumUrunleri from "./pages/Admin/TümUrunleri";
+import UrunleriYonet from "./pages/Admin/UrunleriYonet";
+import UrunEkle from "./pages/Admin/UrunEkle";
+import UrunleriYonetDuzenlemek from "./pages/Admin/UrunleriYonetDuzenlemek";
 function App() {
   return (
     <div className="min-h-screen bg-bg text-body font-sans">
@@ -27,6 +31,10 @@ function App() {
         <Route path="/plafonyerler" element={<Plafonyerler />} />
         <Route path="/admin/adminLogin26" element={<AdminLogin />} />
         <Route path="/admin/adminMain" element={<AdminMain />} />
+        <Route path="/admin/adminMain/TümÜrünleri" element={<TumUrunleri />} />
+        <Route path="/admin/adminMain/ÜrünleriYönet" element={<UrunleriYonet />} />
+        <Route path="/admin/adminMain/ÜrünleriYönet/duzeltmek/:id" element={<UrunleriYonetDuzenlemek/>} />
+        <Route path="/admin/adminMain/ÜrünEkle" element={<UrunEkle />} />
         <Route path="/kampanyalar" element={<Kampanyalar />} />
       </Routes>
       <Footer />
