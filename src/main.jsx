@@ -4,11 +4,13 @@ import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 
 import App from './App.jsx'
+import ScrollToTop from './components/ScrollToTop/scrollToTop.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <App />
+      <ScrollToTop />
     </BrowserRouter>
   </StrictMode>,
 )

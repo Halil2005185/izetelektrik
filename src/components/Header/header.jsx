@@ -11,7 +11,6 @@ function Header() {
     const [showAvizeMenu, setShowAvizeMenu] = useState(false);
 
     useEffect(() => {
-        console.log(refMenu);
         const handler = (e) => {
             if (refMenu.current && !refMenu.current.contains(e.target)) {
                 setToggleMenu(false);
@@ -52,11 +51,11 @@ function Header() {
             <div className="flex items-center justify-center w-full ">
                 <nav className=" flex items-center justify-start gap-8 mx-auto">
                     <Link to="/avizeler" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >AVİZELER</Link>
-                    <Link to="/urunler" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >GALERİ BOŞLUĞU AVİZELERİ</Link>
-                    <Link to="/urunler" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >APLİKLER</Link>
-                    <Link to="/urunler" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >MASA LAMBALARI</Link>
-                    <Link to="/urunler" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >TEKLİ SARKITLAR</Link>
-                    <Link to="/urunler" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >KAMPANYALAR</Link>
+                    <Link to="/galeri-boslugu-avize" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >GALERİ BOŞLUĞU AVİZELERİ</Link>
+                    <Link to="/aplikler" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >APLİKLER</Link>
+                    <Link to="/masa-lampasi" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >MASA LAMBALARI</Link>
+                    <Link to="/tekli-sarkitlar" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >TEKLİ SARKITLAR</Link>
+                    <Link to="/kampanyalar" className="text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >KAMPANYALAR</Link>
                 </nav>
             </div>
         </header>
@@ -106,19 +105,19 @@ function Header() {
                         </div>
                     </div>
                     <div className="pl-2 h-[50px] flex items-center w-full border-b-[1px] border-[var(--border-menu-color)] ">
-                        <Link to="/urunler" className="w-full text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >GALERİ BOŞLUĞU AVİZELERİ</Link>
+                        <Link to="/galeri-boslugu-avize" className="w-full text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >GALERİ BOŞLUĞU AVİZELERİ</Link>
                     </div>
                     <div className="pl-2 h-[50px] flex items-center w-full border-b-[1px] border-[var(--border-menu-color)] ">
-                        <Link to="/urunler" className="w-full text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >APLİKLER</Link>
+                        <Link to="/aplikler" className="w-full text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >APLİKLER</Link>
                     </div>
                     <div className="pl-2 h-[50px] flex items-center w-full border-b-[1px] border-[var(--border-menu-color)] ">
-                        <Link to="/urunler" className="w-full text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >MASA LAMBALARI</Link>
+                        <Link to="/masa-lampasi" className="w-full text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >MASA LAMBALARI</Link>
                     </div>
                     <div className="pl-2 h-[50px] flex items-center w-full border-b-[1px] border-[var(--border-menu-color)] ">
-                        <Link to="/urunler" className="w-full text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >TEKLİ SARKITLAR</Link>
+                        <Link to="/tekli-sarkitlar" className="w-full text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >TEKLİ SARKITLAR</Link>
                     </div>
                     <div className="pl-2 h-[50px] flex items-center w-full border-b-[1px] border-[var(--border-menu-color)] ">
-                        <Link to="/urunler" className="w-full text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >KAMPANYALAR</Link>
+                        <Link to="/kampanyalar" className="w-full text-sm font-semibold text-nav tracking-wide  cursor-pointer hover:text-nav-hover transition-colors duration-150" >KAMPANYALAR</Link>
                     </div>
                 </nav>
             </div>
