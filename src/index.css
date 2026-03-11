@@ -125,3 +125,6 @@
   /* ─────────────────────────────────────────── */
   --nav-active: #c69214; /* subtle gold background for active nav item */
 }
+body {
+  overflow-x: hidden;
+}
