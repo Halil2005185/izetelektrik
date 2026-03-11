@@ -8,28 +8,28 @@ function LinksNav() {
                     AVİZELER
                 </Link>
                 <Link
-                    to="/"
+                    to="/galeri-boslugu-avize"
                     className="text-[14px] hover:text-nav-hover font-sans text-center shrink-0"
                 >
                     GALERİ BOŞLUĞU AVİZELERİ
                 </Link>
-                <Link to="/" className="text-[14px] hover:text-nav-hover font-sans ">
+                <Link to="/aplikler" className="text-[14px] hover:text-nav-hover font-sans ">
                     APLİKLER
                 </Link>
                 <Link
-                    to="/"
+                    to="/masa-lampasi"
                     className="text-[14px] hover:text-nav-hover font-sans text-center shrink-0"
                 >
                     MASA LAMBALARI
                 </Link>
-                <Link to="/" className="text-[14px] hover:text-nav-hover font-sans ">
+                <Link to="/lamaderler" className="text-[14px] hover:text-nav-hover font-sans ">
                     LAMBADERLER
                 </Link>
-                <Link to="/" className="text-[14px] hover:text-nav-hover font-sans ">
+                <Link to="/plafonyerler" className="text-[14px] hover:text-nav-hover font-sans ">
                     PLAFONYERLER
                 </Link>
                 <Link
-                    to="/"
+                    to="/tekli-sarkitlar"
                     className="text-[14px] hover:text-nav-hover font-sans text-center shrink-0 "
                 >
                     TEKLİ SARKITLAR

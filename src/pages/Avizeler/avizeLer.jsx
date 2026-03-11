@@ -31,7 +31,7 @@ const postData = [
 function Avizeler() {
     return (
         <div className="min-h-screen bg-bg text-body font-sans">
-            <h1 className="text-[30px] font-display font-bold text-center py-10">AVİZELER</h1>
+            <h2 className="text-[30px] font-display font-bold text-center py-10">AVİZELER</h2>
             <CardList postData={postData} />
             <Pagination/>
         </div>
