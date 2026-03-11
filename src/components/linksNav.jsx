@@ -1,40 +1,29 @@
 import { Link } from "react-router-dom";
+
+const categories = [
+    { label: "Avizeler", to: "/avizeler" },
+    { label: "Galeri Boşluğu Avizeleri", to: "/galeri-boslugu-avize" },
+    { label: "Aplikler", to: "/aplikler" },
+    { label: "Masa Lambaları", to: "/masa-lampasi" },
+    { label: "Lambaderler", to: "/lamaderler" },
+    { label: "Plafonyerler", to: "/plafonyerler" },
+    { label: "Tekli Sarkıtlar", to: "/tekli-sarkitlar" },
+];
+
 function LinksNav() {
     return (
-        <section className="md:w-[80%] w-[98%] min-h-16 lg:h-16 mx-auto bg-bg flex flex-col lg:flex-row items-center justify-center gap-4">
-            <h2 className="font-bold text-[30px] font-display ">Izet Aydinlatma</h2>
-            <nav className="flex flex-nowrap items-center gap-8 overflow-x-auto w-full py-2">
-                <Link to="/avizeler" className="text-[14px]   hover:text-nav-hover font-sans ">
-                    AVİZELER
-                </Link>
-                <Link
-                    to="/galeri-boslugu-avize"
-                    className="text-[14px] hover:text-nav-hover font-sans text-center shrink-0"
-                >
-                    GALERİ BOŞLUĞU AVİZELERİ
-                </Link>
-                <Link to="/aplikler" className="text-[14px] hover:text-nav-hover font-sans ">
-                    APLİKLER
-                </Link>
-                <Link
-                    to="/masa-lampasi"
-                    className="text-[14px] hover:text-nav-hover font-sans text-center shrink-0"
-                >
-                    MASA LAMBALARI
-                </Link>
-                <Link to="/lamaderler" className="text-[14px] hover:text-nav-hover font-sans ">
-                    LAMBADERLER
-                </Link>
-                <Link to="/plafonyerler" className="text-[14px] hover:text-nav-hover font-sans ">
-                    PLAFONYERLER
-                </Link>
-                <Link
-                    to="/tekli-sarkitlar"
-                    className="text-[14px] hover:text-nav-hover font-sans text-center shrink-0 "
-                >
-                    TEKLİ SARKITLAR
-                </Link>
-            </nav>
+        <section className="w-full border-b border-card-border bg-white sticky top-0 z-[100] shadow-sm">
+            <div className="max-w-[1280px] mx-auto px-4 py-0 flex items-center overflow-x-auto gap-1 scrollbar-hide">
+                {categories.map((cat) => (
+                    <Link
+                        key={cat.to}
+                        to={cat.to}
+                        className="whitespace-nowrap shrink-0 text-[13px] font-medium text-nav hover:text-primary border-b-2 border-transparent hover:border-primary px-3 py-3.5 transition-all duration-150"
+                    >
+                        {cat.label.toUpperCase()}
+                    </Link>
+                ))}
+            </div>
         </section>
     );
 }
