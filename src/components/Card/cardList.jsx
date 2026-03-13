@@ -7,13 +7,17 @@ function CardList({ categorySlug, currentPage, setPageCount }) {
     const [products, setProducts] = useState([])
 
     useEffect(() => {
-        axios.get(`${import.meta.env.VITE_STRAPI_URL}/api/products?populate=*&filters[categories][slug][$eq]=${categorySlug}&pagination[page]=${currentPage}&pagination[pageSize]=20`)
+        const url = categorySlug
+            ? `${import.meta.env.VITE_STRAPI_URL}/api/products?populate=*&filters[categories][slug][$eq]=${categorySlug}&pagination[page]=${currentPage}&pagination[pageSize]=20&sort=createdAt:desc`
+            : `${import.meta.env.VITE_STRAPI_URL}/api/products?populate=*&pagination[page]=${currentPage}&pagination[pageSize]=20&sort=createdAt:desc`
+
+        axios.get(url)
             .then(res => {
                 setProducts(res.data.data)
                 setPageCount(res.data.meta.pagination.pageCount)
             })
             .catch(err => console.log(err))
-    }, [categorySlug, currentPage])
+    }, [categorySlug, currentPage, setPageCount])
 
     return (
         <section className="w-[90%] max-w-[1280px] mx-auto py-16">

@@ -31,15 +31,23 @@ function UrunEkle() {
         try {
             e.preventDefault()
             const token = import.meta.env.VITE_API_TOKEN
+            const checkCode = await axios.get(
+                `${import.meta.env.VITE_STRAPI_URL}/api/products?filters[productCode][$eq]=${productCode}`
+            )
+
+            if (checkCode.data.data.length > 0) {
+                alert("Bu ürün kodu zaten kullanılıyor! ❌")
+                return
+            }
 
             const formatData = new FormData()
             formatData.append("files", image)
 
-                const imgRes = await axios.post(`${import.meta.env.VITE_STRAPI_URL}/api/upload`, formatData, {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                })
+            const imgRes = await axios.post(`${import.meta.env.VITE_STRAPI_URL}/api/upload`, formatData, {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            })
 
             const imageId = imgRes.data[0].id
 

@@ -3,14 +3,25 @@ import { CiHeart } from "react-icons/ci";
 import { IoMdHeart } from "react-icons/io";
 import { Link } from "react-router-dom";
 
-function CardItem({ post }) {
-    const [liked, setLiked] = useState(false);
-
+function CardItem({ post, onUnlike }) {
+    const [liked, setLiked] = useState(() => {
+        const favorites = JSON.parse(localStorage.getItem("favorites") || "[]")
+        return favorites.some(item => item.id === post.id)
+    })
     const toggleLike = (e) => {
-        e.preventDefault();
-        setLiked(!liked);
-    };
+        e.preventDefault()
+        const favorites = JSON.parse(localStorage.getItem("favorites") || "[]")
 
+        if (liked) {
+            const newFavorites = favorites.filter(item => item.id !== post.id)
+            localStorage.setItem("favorites", JSON.stringify(newFavorites))
+            if (onUnlike) onUnlike()
+        } else {
+            localStorage.setItem("favorites", JSON.stringify([...favorites, post]))
+        }
+
+        setLiked(!liked)
+    }
     return (
         <section className="group relative flex flex-col bg-white rounded-2xl overflow-hidden border border-card-border shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 w-[280px]">
             {/* Image */}
