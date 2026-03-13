@@ -27,7 +27,7 @@ function CardList({ categorySlug, currentPage, setPageCount }) {
                     <h2 className="font-display font-bold text-3xl text-heading leading-tight">Öne Çıkan Ürünler</h2>
                 </div>
                 <Link
-                    to="/avizeler"
+                    to="/"
                     className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-dark border border-primary/30 hover:border-primary px-4 py-2 rounded-full transition-all duration-200 self-start sm:self-auto"
                 >
                     Tüm Ürünler <span>→</span>

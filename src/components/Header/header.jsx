@@ -4,6 +4,8 @@ import { CiHeart, CiSearch } from "react-icons/ci";
 import { IoClose } from "react-icons/io5";
 import { useEffect, useRef, useState } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
+import { FaArrowDown } from "react-icons/fa6";
+import { useLocation } from "react-router-dom";
 
 function Header() {
     const refMenu = useRef(null);
@@ -12,6 +14,9 @@ function Header() {
     const [showAvizeMenu, setShowAvizeMenu] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [searchQuery, setSearchQuery] = useState("")
+    const token = localStorage.getItem("adminToken")
+    const path = useLocation()
+    console.log(path.pathname);
 
     useEffect(() => {
         const handler = (e) => {
@@ -35,7 +40,7 @@ function Header() {
         { label: "APLİKLER", to: "/aplikler" },
         { label: "MASA LAMBALARI", to: "/masa-lampasi" },
         { label: "TEKLİ SARKITLAR", to: "/tekli-sarkitlar" },
-        { label: "KAMPANYALAR", to: "/kampanyalar", highlight: true },
+        { label: "KAMPANYALAR", to: "/kampanyalar", },
     ]
 
     return (
@@ -75,8 +80,13 @@ function Header() {
                                     <CiHeart />
                                 </Link>
                             </abbr>
-                            <a href="tel:4444750" className="hidden xl:flex items-center gap-2 bg-bg-secondary hover:bg-card-hover border border-card-border rounded-full px-4 py-2 text-sm font-semibold text-heading transition-all duration-200">
-                                <span className="text-primary">📞</span> 444 4 750
+                            <a
+                                href="https://wa.me/905376143699"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hidden xl:flex items-center gap-2 bg-bg-secondary hover:bg-card-hover border border-card-border rounded-full px-4 py-2 text-sm font-semibold text-heading transition-all duration-200"
+                            >
+                                <span className="text-primary">📞</span> +90 537 614 36 99
                             </a>
                         </div>
                     </div>
@@ -84,15 +94,48 @@ function Header() {
 
                 <div className="w-full bg-white">
                     <nav className="max-w-[1280px] mx-auto px-6 flex items-center gap-0 h-11">
-                        {NavBar.map((item) => (
+
+                        <div className="relative group h-full flex items-center">
+                            <Link
+                                to="/avizeler"
+                                className="gap-1 text-[12px] font-semibold tracking-wide px-3 py-3 h-full flex items-center border-b-2 border-transparent hover:border-primary hover:text-primary transition-all duration-150 text-nav"
+                            >
+                                <p>AVİZELER</p>
+                                <FaArrowDown />
+
+                            </Link>
+
+                            <div className="absolute top-full left-0 bg-white shadow-md rounded-xl border border-card-border w-[200px] hidden group-hover:flex flex-col z-50 py-2">
+                                {["LED Avizeler", "Kristal Avizeler", "Normal Avizeler"].map((sub) => (
+                                    <Link
+                                        key={sub}
+                                        to={`/avizeler/${sub.toLowerCase().replace(" ", "-")}`}
+                                        className="flex items-center gap-2 px-4 py-2.5 text-sm text-nav hover:text-primary hover:bg-bg-secondary transition-colors"
+                                    >
+                                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                                        {sub}
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+
+                        {NavBar.filter(item => item.label !== "AVİZELER").map((item) => (
                             <Link
                                 key={item.to}
                                 to={item.to}
-                                className={`text-[12px] font-semibold tracking-wide px-3 py-3 h-full flex items-center border-b-2 border-transparent hover:border-primary hover:text-primary transition-all duration-150 ${item.highlight ? "text-primary" : "text-nav"}`}
+                                className={`text-[12px] font-semibold tracking-wide px-3 py-3 h-full flex items-center border-b-2 border-transparent hover:border-primary hover:text-primary transition-all duration-150 ${path.pathname == item.to ? "text-primary" : "text-nav"}`}
                             >
                                 {item.label}
                             </Link>
                         ))}
+                        {token &&
+                            <Link
+                                to={"admin/AdminMain"}
+                                className={`text-[12px] font-semibold tracking-wide px-3 py-3 h-full flex items-center border-b-2 border-transparent hover:border-primary hover:text-primary transition-all duration-150 ${path.pathname == "/admin/AdminMain" ? "text-primary" : "text-nav"} `}
+                            >
+                                Admin
+                            </Link>
+                        }
                     </nav>
                 </div>
             </header>
@@ -116,12 +159,10 @@ function Header() {
                 </Link>
             </header>
 
-            {/* Mobile Overlay */}
             {toggleMenu && (
                 <div className="fixed inset-0 bg-black/40 z-[140] lg:hidden" onClick={() => setToggleMenu(false)} />
             )}
 
-            {/* Mobile Drawer */}
             <div
                 ref={refMenu}
                 className={`${toggleMenu ? "translate-x-0" : "-translate-x-full"} fixed top-0 left-0 z-[150] h-screen w-[80%] sm:w-[360px] bg-white shadow-xl transition-transform duration-300 ease-in-out lg:hidden flex flex-col`}
@@ -170,7 +211,7 @@ function Header() {
                         </div>
                         <div className={`overflow-hidden transition-all duration-200 bg-bg-secondary ${showAvizeMenu ? "max-h-40" : "max-h-0"}`}>
                             {["LED Avizeler", "Kristal Avizeler", "Normal Avizeler"].map((sub) => (
-                                <Link key={sub} to="/avizeler" onClick={() => setToggleMenu(false)} className="flex items-center gap-2 h-[44px] px-6 text-sm text-nav hover:text-primary border-b border-card-border/50 transition-colors">
+                                <Link key={sub} to={`/avizeler/${sub.toLowerCase().replace(" ", "-")}`} onClick={() => setToggleMenu(false)} className="flex items-center gap-2 h-[44px] px-6 text-sm text-nav hover:text-primary border-b border-card-border/50 transition-colors">
                                     <span className="w-1 h-1 rounded-full bg-primary" />
                                     {sub}
                                 </Link>
@@ -193,8 +234,13 @@ function Header() {
 
                 {/* Footer */}
                 <div className="px-4 py-4 border-t border-card-border bg-bg-secondary">
-                    <a href="tel:4444750" className="flex items-center justify-center gap-2 w-full bg-primary hover:bg-primary-dark text-white font-semibold text-sm py-3 rounded-full transition-colors duration-200">
-                        📞 444 4 750 — Hemen Ara
+
+
+
+                    <a href="https://wa.me/905376143699"
+                        target="_blank"
+                        rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full bg-primary hover:bg-primary-dark text-white font-semibold text-sm py-3 rounded-full transition-colors duration-200">
+                        📞 +90 537 614 36 99
                     </a>
                 </div>
             </div>
