@@ -17,6 +17,8 @@ import UrunleriYonet from "./pages/Admin/UrunleriYonet";
 import UrunEkle from "./pages/Admin/UrunEkle";
 import UrunleriYonetDuzenlemek from "./pages/Admin/UrunleriYonetDuzenlemek";
 import ProtectedRoute from "./components/ProtectedRoute/protectedRoute"
+import Search from "./pages/Search/search"
+import Favorites from "./pages/Favorites/favorites";
 function App() {
   return (
     <div className="min-h-screen bg-bg text-body font-sans">
@@ -41,6 +43,8 @@ function App() {
         <Route path="/admin/adminMain/ÜrünleriYönet/duzeltmek/:id" element={<UrunleriYonetDuzenlemek />} />
         <Route path="/admin/adminMain/ÜrünEkle" element={<UrunEkle />} />
         <Route path="/kampanyalar" element={<Kampanyalar />} />
+        <Route path="/search" element={<Search />} />
+        <Route path="/favorites" element={<Favorites />} />
       </Routes>
       <Footer />
     </div >
