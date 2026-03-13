@@ -19,32 +19,52 @@ import UrunleriYonetDuzenlemek from "./pages/Admin/UrunleriYonetDuzenlemek";
 import ProtectedRoute from "./components/ProtectedRoute/protectedRoute"
 import Search from "./pages/Search/search"
 import Favorites from "./pages/Favorites/favorites";
+import NormalAvizeler from "./pages/Avizeler/NormalAvizeler/normalAvizeler";
+import LedAvizeler from "./pages/Avizeler/LedAvizeler/ledAvizeler";
+import KristalAvizeler from "./pages/Avizeler/KristalAvizeler/kristalAvizeler";
+import NotFound from "./pages/NotFound/notFound";
 function App() {
   return (
     <div className="min-h-screen bg-bg text-body font-sans">
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/avizeler" element={<Avizeler />} />
+
+        {/* Avizeler */}
+        <Route path="/avizeler">
+          <Route index element={<Avizeler />} />
+          <Route path="normal-avizeler" element={<NormalAvizeler />} />
+          <Route path="led-avizeler" element={<LedAvizeler />} />
+          <Route path="kristal-avizeler" element={<KristalAvizeler />} />
+        </Route>
+
         <Route path="/galeri-boslugu-avize" element={<GaleriBosluguAvize />} />
         <Route path="/aplikler" element={<Aplikler />} />
         <Route path="/masa-lampasi" element={<MasaLampasi />} />
         <Route path="/tekli-sarkitlar" element={<TekliSarkitlar />} />
         <Route path="/lamaderler" element={<Lamaderler />} />
         <Route path="/plafonyerler" element={<Plafonyerler />} />
+
         <Route path="/admin/adminLogin26" element={<AdminLogin />} />
-        <Route path="/admin/adminMain" element={
-          <ProtectedRoute>
-            <AdminMain />
-          </ProtectedRoute>
-        } />
-        <Route path="/admin/adminMain/TümÜrünleri" element={<TumUrunleri />} />
-        <Route path="/admin/adminMain/ÜrünleriYönet" element={<UrunleriYonet />} />
-        <Route path="/admin/adminMain/ÜrünleriYönet/duzeltmek/:id" element={<UrunleriYonetDuzenlemek />} />
-        <Route path="/admin/adminMain/ÜrünEkle" element={<UrunEkle />} />
+
+        {/* Admin Panel */}
+        <Route path="/admin/adminMain" >
+          <Route index element={
+            <ProtectedRoute>
+              <AdminMain />
+            </ProtectedRoute>
+          } />
+          <Route path="TümÜrünleri" element={<TumUrunleri />} />
+          <Route path="ÜrünleriYönet" element={<UrunleriYonet />} />
+          <Route path="ÜrünleriYönet/duzeltmek/:id" element={<UrunleriYonetDuzenlemek />} />
+          <Route path="ÜrünEkle" element={<UrunEkle />} />
+        </Route>
+
+
         <Route path="/kampanyalar" element={<Kampanyalar />} />
         <Route path="/search" element={<Search />} />
         <Route path="/favorites" element={<Favorites />} />
+        <Route path="*" element={<NotFound/>}/>
       </Routes>
       <Footer />
     </div >
