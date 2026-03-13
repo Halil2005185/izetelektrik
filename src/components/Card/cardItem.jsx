@@ -13,11 +13,11 @@ function CardItem({ post }) {
 
     return (
         <section className="group relative flex flex-col bg-white rounded-2xl overflow-hidden border border-card-border shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 w-[280px]">
-            {/* Image*/}
+            {/* Image */}
             <div className="relative overflow-hidden bg-bg-secondary h-[260px] flex items-center justify-center">
                 <img
-                    src={post.image}
-                    alt={post.code}
+                    src={`${import.meta.env.VITE_STRAPI_URL}${post.image[0]?.url}`}
+                    alt={post.name}
                     className="w-[85%] h-[85%] object-contain transition-transform duration-500 group-hover:scale-105"
                 />
                 <button
@@ -30,23 +30,27 @@ function CardItem({ post }) {
                         : <CiHeart className="text-[20px] text-body" />
                     }
                 </button>
+
                 {/* New badge */}
-                <span className="absolute top-3 left-3 bg-primary text-white text-[10px] font-bold tracking-wider px-2 py-1 rounded-full uppercase">
-                    Yeni
-                </span>
+                {post.isNew && (
+                    <span className="absolute top-3 left-3 bg-primary text-white text-[10px] font-bold tracking-wider px-2 py-1 rounded-full uppercase">
+                        Yeni
+                    </span>
+                )}
             </div>
 
             {/* Info */}
             <div className="flex flex-col gap-2 p-4 flex-1">
                 <h3 className="text-sm font-semibold text-heading leading-snug line-clamp-2">
-                    {post.code}
+                    {post.name}
                 </h3>
-                <p className="text-xs text-muted">Avize · Klasik / Modern</p>
+                <p className="text-xs text-muted">{post.code}</p>
+                <p className="text-xs text-muted">
+                    {post.categories?.map(cat => cat.name).join(" · ")}
+                </p>
 
                 <div className="flex items-center justify-between mt-auto pt-3 border-t border-card-border">
-                    <div>
-                        <span className="text-primary font-bold text-base">Fiyat Al</span>
-                    </div>
+                    <span className="text-primary font-bold text-base">Fiyat Al</span>
                     <Link
                         to={`/avizeler`}
                         className="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-primary text-white hover:bg-primary-dark transition-colors duration-200"

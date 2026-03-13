@@ -8,7 +8,7 @@ function AdminLogin() {
     async function hadleLoginForm(e) {
         e.preventDefault()
         try {
-            const res = await axios.post("http://localhost:1337/admin/login", {
+            const res = await axios.post(`${import.meta.env.VITE_STRAPI_URL}/admin/login`, {
                 email,
                 password
             })
