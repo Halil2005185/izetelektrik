@@ -134,6 +134,10 @@ function Header() {
                                 Admin
                             </Link>
                         }
+                        <Link
+                            to={"/developer"}
+                            className={`text-[12px] font-semibold tracking-wide px-3 py-3 h-full flex items-center border-b-2 border-transparent hover:border-primary hover:text-primary transition-all duration-150 ${path.pathname == "/developer" ? "text-primary" : "text-nav"} `}
+                        >Geliştirici </Link>
                     </nav>
                 </div>
             </header>
@@ -231,9 +235,13 @@ function Header() {
                     {token &&
                         <Link onClick={() => setToggleMenu(false)} to={"/admin/AdminMain"} className="flex items-center h-[52px] px-4 text-sm font-semibold text-nav hover:text-primary hover:bg-bg-secondary border-b border-card-border transition-all duration-150" >Admin</Link>
                     }
+                    <Link
+                        onClick={() => setToggleMenu(false)} to={"/developer"} className="flex items-center h-[52px] px-4 text-sm font-semibold text-nav hover:text-primary hover:bg-bg-secondary border-b border-card-border transition-all duration-150"
+                    >
+                        Geliştirici
+                    </Link>
                 </nav>
 
-                {/* Footer */}
                 <div className="px-4 py-4 border-t border-card-border bg-bg-secondary">
                     <a href="https://wa.me/905376143699"
                         target="_blank"
