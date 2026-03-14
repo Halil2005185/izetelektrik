@@ -23,6 +23,7 @@ import NormalAvizeler from "./pages/Avizeler/NormalAvizeler/normalAvizeler";
 import LedAvizeler from "./pages/Avizeler/LedAvizeler/ledAvizeler";
 import KristalAvizeler from "./pages/Avizeler/KristalAvizeler/kristalAvizeler";
 import NotFound from "./pages/NotFound/notFound";
+import Developer from "./pages/Developer/developer";
 function App() {
   return (
     <div className="min-h-screen bg-bg text-body font-sans">
@@ -64,6 +65,7 @@ function App() {
         <Route path="/kampanyalar" element={<Kampanyalar />} />
         <Route path="/search" element={<Search />} />
         <Route path="/favorites" element={<Favorites />} />
+        <Route path="/developer" element={<Developer />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
