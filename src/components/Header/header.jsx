@@ -16,8 +16,6 @@ function Header() {
     const [searchQuery, setSearchQuery] = useState("")
     const token = localStorage.getItem("adminToken")
     const path = useLocation()
-    console.log(path.pathname);
-
     useEffect(() => {
         const handler = (e) => {
             if (refMenu.current && !refMenu.current.contains(e.target)) {
@@ -230,13 +228,13 @@ function Header() {
                             {item.label}
                         </Link>
                     ))}
+                    {token &&
+                        <Link onClick={() => setToggleMenu(false)} to={"/admin/AdminMain"} className="flex items-center h-[52px] px-4 text-sm font-semibold text-nav hover:text-primary hover:bg-bg-secondary border-b border-card-border transition-all duration-150" >Admin</Link>
+                    }
                 </nav>
 
                 {/* Footer */}
                 <div className="px-4 py-4 border-t border-card-border bg-bg-secondary">
-
-
-
                     <a href="https://wa.me/905376143699"
                         target="_blank"
                         rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full bg-primary hover:bg-primary-dark text-white font-semibold text-sm py-3 rounded-full transition-colors duration-200">
