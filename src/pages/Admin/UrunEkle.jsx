@@ -28,60 +28,64 @@ function UrunEkle() {
         }
     }
 
-    async function handleSubmit(e) {
-        e.preventDefault();
-        setError("");
-        setSuccess(false);
-        setLoading(true);
-        try {
-            const BACKEND_URL = import.meta.env.VITE_BACKEND_URL
+   async function handleSubmit(e) {
+    e.preventDefault();
+    setError("");
+    setSuccess(false);
+    setLoading(true);
+    try {
+        const BACKEND_URL = import.meta.env.VITE_BACKEND_URL
+        const token = localStorage.getItem("adminToken")
+        const headers = { Authorization: `Bearer ${token}` }
 
-            const checkCode = await axios.get(
-                `${import.meta.env.VITE_STRAPI_URL}/api/products?filters[productCode][$eq]=${productCode}`
-            );
+        const checkCode = await axios.get(
+            `${import.meta.env.VITE_STRAPI_URL}/api/products?filters[productCode][$eq]=${productCode}`
+        );
 
-            if (checkCode.data.data.length > 0) {
-                setError("Bu ürün kodu zaten kullanılıyor!");
-                setLoading(false);
-                return;
-            }
-
-            const formatData = new FormData();
-            formatData.append("files", image);
-
-            const imgRes = await axios.post(
-                `${BACKEND_URL}/api/admin/upload`,
-                formatData
-            );
-
-            const imageId = imgRes.data[0].id;
-
-            await axios.post(
-                `${BACKEND_URL}/api/admin/products`,
-                {
-                    data: {
-                        name,
-                        productCode,
-                        isNew,
-                        categories: selectedCategories,
-                        image: [imageId],
-                    },
-                }
-            );
-
-            setSuccess(true);
-            setName("");
-            setproductCode("");
-            setSelectedCategories([]);
-            setImage(null);
-            setIsNew(false);
-        } catch (err) {
-            setError("Ürün eklenirken bir hata oluştu.");
-            console.log(err);
-        } finally {
+        if (checkCode.data.data.length > 0) {
+            setError("Bu ürün kodu zaten kullanılıyor!");
             setLoading(false);
+            return;
         }
+
+        const formatData = new FormData();
+        formatData.append("files", image);
+
+        const imgRes = await axios.post(
+            `${BACKEND_URL}/api/admin/upload`,
+            formatData,
+            { headers }
+        );
+
+        const imageId = imgRes.data[0].id;
+
+        await axios.post(
+            `${BACKEND_URL}/api/admin/products`,
+            {
+                data: {
+                    name,
+                    productCode,
+                    isNew,
+                    categories: selectedCategories,
+                    image: [imageId],
+                },
+            },
+            { headers }
+        );
+
+        setSuccess(true);
+        setName("");
+        setproductCode("");
+        setSelectedCategories([]);
+        setImage(null);
+        setIsNew(false);
+    } catch (err) {
+        setError("Ürün eklenirken bir hata oluştu.");
+        console.log(err);
+    } finally {
+        setLoading(false);
     }
+}
     return (
         <div className="flex flex-col md:flex-row min-h-screen bg-bg">
             <AdminSidebar />

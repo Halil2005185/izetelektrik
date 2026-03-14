@@ -2,26 +2,34 @@ import AdminSidebar from "../../components/AdminSidebar/adminSidebar";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Pagination from "../../components/Pagination/pagination";
 
 function TumUrunleri() {
     const [product, setproduct] = useState([]);
     const [searchQuery, setSearchQuery] = useState("");
     const [deleting, setDeleting] = useState(null);
+    const [currentPage, setCurrentPage] = useState(1);
+    const [pageCount, setPageCount] = useState(1);
     const navigate = useNavigate();
 
     useEffect(() => {
         axios
-            .get(`${import.meta.env.VITE_STRAPI_URL}/api/products?populate=*`)
-            .then((res) => setproduct(res.data.data))
+            .get(`${import.meta.env.VITE_STRAPI_URL}/api/products?populate=*&pagination[pageSize]=50&pagination[page]=${currentPage}`)
+            .then((res) => {
+                setproduct(res.data.data)
+                setPageCount(res.data.meta.pagination.pageCount)
+            })
             .catch((err) => console.log(err));
-    }, []);
+    }, [currentPage]);
 
     async function handleDelete(documentId) {
         if (!window.confirm("Bu ürünü silmek istediğinize emin misiniz?")) return;
         setDeleting(documentId);
+        const token = localStorage.getItem("adminToken")
         try {
             await axios.delete(
-                `${import.meta.env.VITE_BACKEND_URL}/api/admin/products/${documentId}`
+                `${import.meta.env.VITE_BACKEND_URL}/api/admin/products/${documentId}`,
+                { headers: { Authorization: `Bearer ${token}` } }
             );
             setproduct(product.filter((p) => p.documentId !== documentId));
         } finally {
@@ -42,7 +50,6 @@ function TumUrunleri() {
                     <h1 className="font-display text-3xl font-bold text-heading">Tüm Ürünler</h1>
                     <div className="mt-2 h-0.5 w-16 rounded-full bg-primary" />
                 </div>
-
 
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
                     <div className="relative">
@@ -131,6 +138,12 @@ function TumUrunleri() {
                         </tbody>
                     </table>
                 </div>
+
+                <Pagination
+                    currentPage={currentPage}
+                    setCurrentPage={setCurrentPage}
+                    pageCount={pageCount}
+                />
             </div>
         </div>
     );
