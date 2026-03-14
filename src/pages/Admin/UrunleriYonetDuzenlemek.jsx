@@ -51,6 +51,8 @@ function UrunleriYonetDuzenlemek() {
         e.preventDefault();
         setLoading(true);
         const BACKEND_URL = import.meta.env.VITE_BACKEND_URL
+        const token = localStorage.getItem("adminToken")
+        const headers = { Authorization: `Bearer ${token}` }
         try {
             let imageId = currentImage?.id;
 
@@ -59,7 +61,8 @@ function UrunleriYonetDuzenlemek() {
                 formData.append("files", image);
                 const imgRes = await axios.post(
                     `${BACKEND_URL}/api/admin/upload`,
-                    formData
+                    formData,
+                    { headers }
                 );
                 imageId = imgRes.data[0].id;
             }
@@ -74,7 +77,8 @@ function UrunleriYonetDuzenlemek() {
                         categories: selectedCategories,
                         image: [imageId],
                     },
-                }
+                },
+                { headers }
             );
 
             navigate("/admin/adminMain/TümÜrünleri");

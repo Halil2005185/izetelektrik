@@ -1,15 +1,33 @@
+import dotenv from "dotenv";
+dotenv.config();
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
+import helmet from "helmet";
+import rateLimit from "express-rate-limit";
 import adminProxy from "./routes/adminProxy.js";
-
-dotenv.config();
 
 const app = express();
 
+// Security
+app.use(helmet());
+
+// Rate Limiting - كل الروابط
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+});
+app.use(limiter);
+
+// Rate Limiting - Admin فقط
+const adminLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 20,
+});
+app.use("/api/admin", adminLimiter);
+
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5175",
+    origin: process.env.FRONTEND_URL || "http://localhost:5173",
   }),
 );
 

@@ -14,11 +14,11 @@ function AdminLogin() {
         setError("");
         setLoading(true);
         try {
-            const res = await axios.post(`${import.meta.env.VITE_STRAPI_URL}/admin/login`, {
-                email,
-                password,
-            });
-            localStorage.setItem("adminToken", res.data.data.token);
+            const res = await axios.post(
+                `${import.meta.env.VITE_BACKEND_URL}/api/admin/login`,
+                { email, password }
+            )
+            localStorage.setItem("adminToken", res.data.token)
             setTimeout(() => {
                 navigate("/admin/adminMain");
             }, 1000);
