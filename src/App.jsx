@@ -64,7 +64,7 @@ function App() {
         <Route path="/kampanyalar" element={<Kampanyalar />} />
         <Route path="/search" element={<Search />} />
         <Route path="/favorites" element={<Favorites />} />
-        <Route path="*" element={<NotFound/>}/>
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
     </div >

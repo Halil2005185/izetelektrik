@@ -102,7 +102,7 @@ function Footer() {
 
                 <div className="flex flex-col gap-3">
                     <h3 className="text-white font-bold text-sm tracking-widest uppercase mb-4">Bize Ulaşın</h3>
-                    <p className="text-footer-link font-bold text-xl mb-1">+905376143699</p>
+                    <p className="text-footer-link font-bold text-xl mb-1 hidden sm:block">+905376143699</p>
                     <p className="text-footer-muted text-sm">Hafta içi 09:00 – 18:00</p>
                     <a
                         href="https://wa.me/905376143699"

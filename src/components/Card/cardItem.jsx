@@ -22,6 +22,8 @@ function CardItem({ post, onUnlike }) {
 
         setLiked(!liked)
     }
+    console.log(post);
+
     return (
         <section className="group relative flex flex-col bg-white rounded-2xl overflow-hidden border border-card-border shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 w-[280px]">
             {/* Image */}
@@ -42,7 +44,6 @@ function CardItem({ post, onUnlike }) {
                     }
                 </button>
 
-                {/* New badge */}
                 {post.isNew && (
                     <span className="absolute top-3 left-3 bg-primary text-white text-[10px] font-bold tracking-wider px-2 py-1 rounded-full uppercase">
                         Yeni
@@ -50,12 +51,14 @@ function CardItem({ post, onUnlike }) {
                 )}
             </div>
 
-            {/* Info */}
             <div className="flex flex-col gap-2 p-4 flex-1">
                 <h3 className="text-sm font-semibold text-heading leading-snug line-clamp-2">
                     {post.name}
                 </h3>
-                <p className="text-xs text-muted">{post.code}</p>
+                <div className="flex justify-between items-center">
+                    <p className="text-muted font-bold text-xs ">Ürün Kodu :</p>
+                    <p className="text-xs text-muted">{post.productCode}</p>
+                </div>
                 <p className="text-xs text-muted">
                     {post.categories?.map(cat => cat.name).join(" · ")}
                 </p>
