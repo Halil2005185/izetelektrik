@@ -32,5 +32,8 @@
   "strapi": {
     "uuid": "646b0b89-c750-4566-bd6f-8c8b7d09e047",
     "installId": "fc27e692134b8ece67396604c6e0e5140b07c2000fb084b4791e857ff100fe04"
+  },
+  "optionalDependencies": {
+    "@rollup/rollup-linux-x64-gnu": "^4.59.0"
   }
 }
