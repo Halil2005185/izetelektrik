@@ -1,3 +1,4 @@
+/* eslint-env node */
 import dotenv from "dotenv";
 dotenv.config();
 import express from "express";
@@ -11,14 +12,12 @@ const app = express();
 // Security
 app.use(helmet());
 
-// Rate Limiting - كل الروابط
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 100,
 });
 app.use(limiter);
 
-// Rate Limiting - Admin فقط
 const adminLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 20,
