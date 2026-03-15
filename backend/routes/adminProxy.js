@@ -43,7 +43,7 @@ router.post(
       const formData = new FormData();
       formData.append("files", req.file.buffer, req.file.originalname);
 
-      console.log("Sending to Strapi..."); // ← أضف هذا
+      console.log("Sending to Strapi..."); 
       const response = await axios.post(
         `${process.env.STRAPI_URL}/api/upload`,
         formData,
@@ -54,10 +54,10 @@ router.post(
           },
         },
       );
-      console.log("Strapi response:", response.data); // ← أضف هذا
+      console.log("Strapi response:", response.data); 
       res.json(response.data);
     } catch (err) {
-      console.log("Upload error:", err.response?.data || err.message); // ← أضف هذا
+      console.log("Upload error:", err.response?.data || err.message); 
       res.status(500).json({ error: err.message });
     }
   },
@@ -65,7 +65,7 @@ router.post(
 // Add product
 router.post("/products", verifyAdmin, async (req, res) => {
   try {
-    console.log("Product data:", req.body); // ← أضف هذا
+    console.log("Product data:", req.body); 
     const response = await axios.post(
       `${process.env.STRAPI_URL}/api/products`,
       req.body,
@@ -75,7 +75,7 @@ router.post("/products", verifyAdmin, async (req, res) => {
     );
     res.json(response.data);
   } catch (err) {
-    console.log("Product error:", err.response?.data || err.message); // ← أضف هذا
+    console.log("Product error:", err.response?.data || err.message); 
     res.status(500).json({ error: err.message });
   }
 });
