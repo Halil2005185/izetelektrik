@@ -1,6 +1,21 @@
 /* eslint-env node */
 import dotenv from "dotenv";
 dotenv.config();
+if (!process.env.JWT_SECRET) {
+  console.error("❌ JWT_SECRET is missing from .env!");
+  process.exit(1);
+}
+
+if (!process.env.STRAPI_API_TOKEN) {
+  console.error("❌ STRAPI_API_TOKEN is missing from .env!");
+  process.exit(1);
+}
+
+if (!process.env.STRAPI_URL) {
+  console.error("❌ STRAPI_URL is missing from .env!");
+  process.exit(1);
+}
+
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
