@@ -49,16 +49,32 @@ function App() {
         <Route path="/admin/adminLogin26" element={<AdminLogin />} />
 
         {/* Admin Panel */}
-        <Route path="/admin/adminMain" >
+        <Route path="/admin/adminMain">
           <Route index element={
             <ProtectedRoute>
               <AdminMain />
             </ProtectedRoute>
           } />
-          <Route path="TümÜrünleri" element={<TumUrunleri />} />
-          <Route path="ÜrünleriYönet" element={<UrunleriYonet />} />
-          <Route path="ÜrünleriYönet/duzeltmek/:id" element={<UrunleriYonetDuzenlemek />} />
-          <Route path="ÜrünEkle" element={<UrunEkle />} />
+          <Route path="TümÜrünleri" element={
+            <ProtectedRoute>
+              <TumUrunleri />
+            </ProtectedRoute>
+          } />
+          <Route path="ÜrünleriYönet" element={
+            <ProtectedRoute>
+              <UrunleriYonet />
+            </ProtectedRoute>
+          } />
+          <Route path="ÜrünleriYönet/duzeltmek/:id" element={
+            <ProtectedRoute>
+              <UrunleriYonetDuzenlemek />
+            </ProtectedRoute>
+          } />
+          <Route path="ÜrünEkle" element={
+            <ProtectedRoute>
+              <UrunEkle />
+            </ProtectedRoute>
+          } />
         </Route>
 
 

@@ -7,20 +7,33 @@ import verifyAdmin from "../middleware/verifyAdmin.js";
 import jwt from "jsonwebtoken";
 
 const router = express.Router();
-const upload = multer({ storage: multer.memoryStorage() });
 
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 20 * 1024 * 1024 }, // 20MB
+  fileFilter: (req, file, cb) => {
+    const allowed = ["image/jpeg", "image/png", "image/webp"];
+    if (allowed.includes(file.mimetype)) {
+      cb(null, true);
+    } else {
+      cb(new Error("Sadece resim dosyaları kabul edilir"));
+    }
+  },
+});
 const STRAPI_API_TOKEN = process.env.STRAPI_API_TOKEN;
 const STRAPI_URL = process.env.STRAPI_URL;
 
 // Login
 router.post("/login", async (req, res) => {
   try {
-    const STRAPI_URL = process.env.STRAPI_URL;
+    const strapiRes = await axios.post(
+      `${process.env.STRAPI_URL}/admin/login`,
+      req.body,
+    );
 
-    console.log("Body received:", req.body);
-    console.log("Strapi URL:", STRAPI_URL);
-    const strapiRes = await axios.post(`${STRAPI_URL}/admin/login`, req.body);
-    console.log("Strapi response:", strapiRes.data);
+    if (!strapiRes.data?.data?.token) {
+      return res.status(401).json({ error: "E-posta veya şifre hatalı" });
+    }
 
     const ourToken = jwt.sign(
       { email: req.body.email },
@@ -29,10 +42,10 @@ router.post("/login", async (req, res) => {
     );
     res.json({ token: ourToken });
   } catch (err) {
-    console.log(err);
     res.status(401).json({ error: "E-posta veya şifre hatalı" });
   }
 });
+
 // Upload image
 router.post(
   "/upload",
@@ -40,11 +53,9 @@ router.post(
   upload.single("files"),
   async (req, res) => {
     try {
-      console.log("File received:", req.file);
       const formData = new FormData();
       formData.append("files", req.file.buffer, req.file.originalname);
 
-      console.log("Sending to Strapi...");
       const response = await axios.post(
         `${process.env.STRAPI_URL}/api/upload`,
         formData,
@@ -55,18 +66,26 @@ router.post(
           },
         },
       );
-      console.log("Strapi response:", response.data);
       res.json(response.data);
     } catch (err) {
-      console.log("Upload error:", err.response?.data || err.message);
       res.status(500).json({ error: err.message });
     }
   },
 );
+
 // Add product
 router.post("/products", verifyAdmin, async (req, res) => {
   try {
-    console.log("Product data:", req.body);
+    if (!req.body?.data?.name) {
+      return res.status(400).json({ error: "Ürün adı zorunludur" });
+    }
+    if (!req.body?.data?.productCode) {
+      return res.status(400).json({ error: "Ürün kodu zorunludur" });
+    }
+    if (!req.body?.data?.image?.length) {
+      return res.status(400).json({ error: "Ürün resmi zorunludur" });
+    }
+
     const response = await axios.post(
       `${process.env.STRAPI_URL}/api/products`,
       req.body,
@@ -76,25 +95,30 @@ router.post("/products", verifyAdmin, async (req, res) => {
     );
     res.json(response.data);
   } catch (err) {
-    console.log("Product error:", err.response?.data || err.message);
     res.status(500).json({ error: err.message });
   }
 });
 
 // Edit product
 router.put("/products/:id", verifyAdmin, async (req, res) => {
-  try {
-    const response = await axios.put(
-      `${STRAPI_URL}/api/products/${req.params.id}`,
-      req.body,
-      { headers: { Authorization: `Bearer ${STRAPI_API_TOKEN}` } },
-    );
-    res.json(response.data);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
+    try {
+        if (!req.body?.data?.name) {
+            return res.status(400).json({ error: "Ürün adı zorunludur" })
+        }
+        if (!req.body?.data?.productCode) {
+            return res.status(400).json({ error: "Ürün kodu zorunludur" })
+        }
 
+        const response = await axios.put(
+            `${process.env.STRAPI_URL}/api/products/${req.params.id}`,
+            req.body,
+            { headers: { Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}` } }
+        );
+        res.json(response.data);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
 // Delete product
 router.delete("/products/:id", verifyAdmin, async (req, res) => {
   try {

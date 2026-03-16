@@ -29,7 +29,7 @@ function CardItem({ post, onUnlike }) {
             {/* Image */}
             <div className="relative overflow-hidden bg-bg-secondary h-[260px] flex items-center justify-center">
                 <img
-                    src={`${import.meta.env.VITE_STRAPI_URL}${post.image[0]?.url}`}
+                    src={`${import.meta.env.VITE_STRAPI_URL}${post?.image?.[0]?.url}`}
                     alt={post.name}
                     className="w-[85%] h-[85%] object-contain transition-transform duration-500 group-hover:scale-105"
                 />
