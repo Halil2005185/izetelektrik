@@ -16,6 +16,8 @@ if (!process.env.STRAPI_URL) {
   process.exit(1);
 }
 
+console.log("JWT_SECRET exists:", !!process.env.JWT_SECRET)
+console.log("STRAPI_URL:", process.env.STRAPI_URL)
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
