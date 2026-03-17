@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { FaArrowDown } from "react-icons/fa6";
 import { useLocation } from "react-router-dom";
+import izetLogo from "../../public/images/izetlogo.png"
 
 function Header() {
     const refMenu = useRef(null);
@@ -48,7 +49,7 @@ function Header() {
                 <div className="w-full border-b border-card-border">
                     <div className="max-w-[1280px] mx-auto px-6 h-[72px] flex items-center justify-between gap-8">
                         <Link to="/" className="shrink-0">
-                            <img src="../../public/images/izetlogo.png" alt="İzet Elektrik Logo" className="w-[130px] object-contain" />
+                            <img src={izetLogo} alt="İzet Elektrik Logo" className="w-[130px] object-contain" />
                         </Link>
 
                         <form onSubmit={(e) => {
@@ -153,7 +154,7 @@ function Header() {
                 </button>
 
                 <Link to="/">
-                    <img src="../../public/images/izetlogo.png" alt="İzet Elektrik Logo" className="w-[120px] h-[60px] object-contain" />
+                    <img src={izetLogo} alt="İzet Elektrik Logo" className="w-[120px] h-[60px] object-contain" />
                 </Link>
 
                 <Link to="/favorites" className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-bg transition-colors">
@@ -171,7 +172,7 @@ function Header() {
             >
                 {/* Drawer Header */}
                 <div className="flex items-center justify-between px-4 py-3 border-b border-card-border">
-                    <img src="../../public/images/izetlogo.png" alt="İzet Elektrik" className="w-[110px] object-contain" />
+                    <img src={izetLogo} alt="İzet Elektrik" className="w-[110px] object-contain" />
                     <button onClick={() => setToggleMenu(false)} className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-bg-secondary transition-colors text-xl" aria-label="Kapat">
                         <IoClose />
                     </button>
