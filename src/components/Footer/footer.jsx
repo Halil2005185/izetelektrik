@@ -1,5 +1,6 @@
 import { FaWhatsapp, FaInstagram, FaFacebook } from "react-icons/fa6";
 import { Link } from "react-router-dom";
+import izetLogo from "/images/izetlogo.png"
 
 function Footer() {
     const d = new Date();
@@ -13,7 +14,7 @@ function Footer() {
                 <div className="max-w-[1280px] mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-6">
                     <Link to="/">
                         <img
-                            src="../../public/images/izetlogo.png"
+                            src={izetLogo}
                             alt="İzet Elektrik Logo"
                             className="w-[160px] h-[80px] object-contain brightness-90 contrast-125"
                         />
