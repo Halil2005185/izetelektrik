@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { FaArrowDown } from "react-icons/fa6";
 import { useLocation } from "react-router-dom";
-import izetLogo from "../../public/images/izetlogo.png"
+import izetLogo from "/images/izetlogo.png"
 
 function Header() {
     const refMenu = useRef(null);
