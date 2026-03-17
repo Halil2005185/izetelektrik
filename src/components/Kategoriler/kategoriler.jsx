@@ -1,4 +1,14 @@
 import { Link } from "react-router-dom";
+import avize from "/images/avize.webp"
+import avizeIcon from "/images/avizeIcon.png"
+import aplikDuvar from "/images/aplik-duvar.webp"
+import apliklerIcon from "/images/apliklerIcon.png"
+import Lambader from "/images/Lambader.webp"
+import lambaderIcon from "/images/lambaderIcon.png"
+import topluAvize from "/images/topluAvize.webp"
+import plafonyerIcon from "/images/plafonyerIcon.png"
+import sarkitAvize from "/images/sarkitAvize.webp"
+import tekliIcon from "/images/tekliIcon.png"
 
 const categories = [
     {
@@ -6,40 +16,40 @@ const categories = [
         to: "/avizeler",
         label: "Avizeler",
         sub: "Klasik / Modern",
-        image: "../../public/images/avize.webp",
-        icon: "../../public/images/avizeIcon.png",
+        image: avize,
+        icon: avizeIcon,
     },
     {
         slug: "aplikler",
         to: "/aplikler",
         label: "Aplikler",
         sub: "Duvar Aydınlatma",
-        image: "../../public/images/aplik-duvar.webp",
-        icon: "../../public/images/apliklerIcon.png",
+        image: aplikDuvar,
+        icon: apliklerIcon,
     },
     {
         slug: "lambaderler",
         to: "/lamaderler",
         label: "Lambaderler",
         sub: "Modern Tasarım",
-        image: "../../public/images/Lambader.webp",
-        icon: "../../public/images/lambaderIcon.png",
+        image: Lambader,
+        icon: lambaderIcon,
     },
     {
         slug: "toplu-avize",
         to: "/avizeler",
         label: "Toplu Avizeler",
         sub: "Klasik / Modern",
-        image: "../../public/images/topluAvize.webp",
-        icon: "../../public/images/plafonyerIcon.png",
+        image: topluAvize,
+        icon: plafonyerIcon,
     },
     {
         slug: "sarkit-avize",
         to: "/tekli-sarkitlar",
         label: "Sarkit Avizeler",
         sub: "Tekli / Çoklu",
-        image: "../../public/images/sarkitAvize.webp",
-        icon: "../../public/images/tekliIcon.png",
+        image: sarkitAvize,
+        icon: tekliIcon,
     },
 ];
 
