@@ -16,8 +16,8 @@ if (!process.env.STRAPI_URL) {
   process.exit(1);
 }
 
-console.log("JWT_SECRET exists:", !!process.env.JWT_SECRET)
-console.log("STRAPI_URL:", process.env.STRAPI_URL)
+console.log("JWT_SECRET exists:", !!process.env.JWT_SECRET);
+console.log("STRAPI_URL:", process.env.STRAPI_URL);
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -43,7 +43,12 @@ app.use("/api/admin", adminLimiter);
 
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    origin: [
+      process.env.FRONTEND_URL, // https://www.izetelektrik.com
+      "http://localhost:5173", // ✅ للتطوير
+      "http://localhost:3000", // ✅ احتياطي
+    ],
+    credentials: true,
   }),
 );
 
