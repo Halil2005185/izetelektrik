@@ -15,6 +15,8 @@ function UrunleriYonetDuzenlemek() {
     const [isNew, setIsNew] = useState(false);
     const [loading, setLoading] = useState(false);
     const [fetchLoading, setFetchLoading] = useState(true);
+    const [currentImagePublicId, setCurrentImagePublicId] = useState(null); // ✅ أضف هذا
+
 
     useEffect(() => {
         axios
@@ -26,12 +28,16 @@ function UrunleriYonetDuzenlemek() {
             .get(`${import.meta.env.VITE_STRAPI_URL}/api/products/${id}?populate=*`)
             .then((res) => {
                 const item = res.data.data;
-                setName(item.name);
-                setproductCode(item.productCode);
+                console.log(item);
+
+                setName(item?.name);
+                setproductCode(item?.productCode);
                 setIsNew(item.isNew);
-                setCurrentImage(item.image[0]);
-                setSelectedCategories(item.categories.map((c) => c.id));
+                setCurrentImage(item?.imageUrl);
+                setCurrentImagePublicId(item?.imagePublicId); // ✅ أضف هذا
+                setSelectedCategories(item?.categories.map((c) => c.id));
                 setFetchLoading(false);
+
             })
             .catch((err) => {
                 console.log(err);
@@ -50,12 +56,16 @@ function UrunleriYonetDuzenlemek() {
     async function handleSubmit(e) {
         e.preventDefault();
         setLoading(true);
-        const BACKEND_URL = import.meta.env.VITE_BACKEND_URL
-        const token = localStorage.getItem("adminToken")
-        const headers = { Authorization: `Bearer ${token}` }
-        try {
-            let imageId = currentImage?.id;
+        const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+        const token = localStorage.getItem("adminToken");
+        const headers = { Authorization: `Bearer ${token}` };
 
+        try {
+            // ✅ ابدأ بالقيم الحالية
+            let imageUrl = currentImage;
+            let imagePublicId = currentImagePublicId; // سنضيف هذا
+
+            // ✅ لو رفع صورة جديدة
             if (image) {
                 const formData = new FormData();
                 formData.append("files", image);
@@ -64,7 +74,8 @@ function UrunleriYonetDuzenlemek() {
                     formData,
                     { headers }
                 );
-                imageId = imgRes.data[0].id;
+                imageUrl = imgRes.data.url;
+                imagePublicId = imgRes.data.public_id;
             }
 
             await axios.put(
@@ -75,7 +86,8 @@ function UrunleriYonetDuzenlemek() {
                         productCode,
                         isNew,
                         categories: selectedCategories,
-                        image: [imageId],
+                        imageUrl,        // ✅ بدل image
+                        imagePublicId,   // ✅ بدل image id
                     },
                 },
                 { headers }
@@ -174,7 +186,7 @@ function UrunleriYonetDuzenlemek() {
                                 <label className="text-sm font-medium text-body">Mevcut Resim</label>
                                 <div className="w-24 h-24 rounded-xl overflow-hidden border-2 border-card-border">
                                     <img
-                                        src={`${import.meta.env.VITE_STRAPI_URL}${currentImage.url}`}
+                                        src={currentImage}
                                         className="w-full h-full object-cover"
                                         alt="Mevcut"
                                     />

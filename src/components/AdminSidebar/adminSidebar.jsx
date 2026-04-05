@@ -70,7 +70,6 @@ function AdminSidebar() {
 
     return (
         <>
-            {/* ── Mobile hamburger button (shown below the site header) ── */}
             <div className="md:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-card-border shadow-sm">
                 <div className="flex items-center gap-2">
                     <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center">
@@ -90,7 +89,6 @@ function AdminSidebar() {
                 </button>
             </div>
 
-            {/* ── Mobile backdrop ── */}
             {open && (
                 <div
                     className="md:hidden fixed inset-0 z-40 bg-black/30 backdrop-blur-sm"
@@ -98,7 +96,6 @@ function AdminSidebar() {
                 />
             )}
 
-            {/* ── Mobile drawer (slides from left) ── */}
             <div
                 className={`md:hidden fixed top-0 left-0 h-full w-64 z-50 flex flex-col bg-white border-r border-card-border shadow-xl transition-transform duration-300 ${
                     open ? "translate-x-0" : "-translate-x-full"
@@ -124,7 +121,6 @@ function AdminSidebar() {
                 </nav>
             </div>
 
-            {/* ── Desktop sidebar (sits naturally in DOM flow, sticky within page) ── */}
             <div
                 className={`hidden md:flex ${collapsed ? "w-[72px]" : "w-[220px]"} self-start sticky top-0 flex-col z-30 transition-all duration-300 bg-white border-r border-card-border shadow-card`}
                 style={{ minHeight: "calc(100vh)" }}

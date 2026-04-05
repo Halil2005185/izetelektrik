@@ -39,6 +39,22 @@ export default {
         card: "0 2px 8px rgba(200,134,10,0.10)",
         "card-hover": "0 8px 24px rgba(200,134,10,0.18)",
       },
+      keyframes: {
+        slideUp: {
+          "0%": { opacity: "0", transform: "translateY(24px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+      },
+      animation: {
+        "slide-up": "slideUp 0.6s ease-out forwards",
+        "slide-up-d1": "slideUp 0.6s ease-out 0.15s forwards",
+        "slide-up-d2": "slideUp 0.6s ease-out 0.3s forwards",
+        "slide-up-d3": "slideUp 0.6s ease-out 0.45s forwards",
+        "slide-up-fast": "slideUp 0.5s ease-out forwards",
+        "slide-up-fast-d1": "slideUp 0.5s ease-out 0.1s forwards",
+        "slide-up-fast-d2": "slideUp 0.5s ease-out 0.2s forwards",
+        "slide-up-fast-d3": "slideUp 0.5s ease-out 0.3s forwards",
+      },
     },
   },
   plugins: [],

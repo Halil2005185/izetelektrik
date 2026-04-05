@@ -5,20 +5,13 @@ import multer from "multer";
 import verifyAdmin from "../middleware/verifyAdmin.js";
 import jwt from "jsonwebtoken";
 import { v2 as cloudinary } from "cloudinary";
-import { Readable } from "stream";
+
 const router = express.Router();
-const STRAPI_API_TOKEN = process.env.STRAPI_API_TOKEN;
-const STRAPI_URL = process.env.STRAPI_URL;
 
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-});
-
+// ✅ إعداد Multer
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 20 * 1024 * 1024 }, // 20MB
+  limits: { fileSize: 20 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
     const allowed = ["image/jpeg", "image/png", "image/webp"];
     if (allowed.includes(file.mimetype)) {
@@ -29,48 +22,52 @@ const upload = multer({
   },
 });
 
-const uploadToCloudinary = (buffer, folder) => {
-  return new Promise((resolve, reject) => {
-    const stream = cloudinary.uploader.upload_stream(
-      { folder },
-      (error, result) => {
-        if (error) reject(error);
-        else resolve(result);
-      },
-    );
-    const readable = new Readable();
-    readable.push(buffer);
-    readable.push(null);
-    readable.pipe(stream);
+// ✅ دالة الرفع لـ Cloudinary
+const uploadToCloudinary = async (buffer, folder) => {
+  cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET,
   });
+
+  const base64 = buffer.toString("base64");
+  const dataUri = `data:image/jpeg;base64,${base64}`;
+
+  const result = await cloudinary.uploader.upload(dataUri, {
+    folder: folder || "products",
+  });
+
+  return result;
 };
 
-// Route
+// ✅ Upload image
 router.post(
   "/upload",
   verifyAdmin,
   upload.single("files"),
   async (req, res) => {
     try {
-      // تحقق من وجود صورة
       if (!req.file) {
         return res.status(400).json({ error: "لم يتم إرسال صورة" });
       }
 
-      // ارفع الصورة لـ Cloudinary مباشرة ✅
-      const result = await uploadToCloudinary(req.file.buffer, "my-project");
+      const result = await uploadToCloudinary(req.file.buffer, "products");
 
       res.json({
         url: result.secure_url,
         public_id: result.public_id,
       });
     } catch (err) {
+      console.log("❌ UPLOAD ERROR:", err.message);
       res.status(500).json({ error: err.message });
     }
   },
 );
 
+// ✅ Add product
 router.post("/products", verifyAdmin, async (req, res) => {
+  const STRAPI_URL = process.env.STRAPI_URL;
+  const STRAPI_API_TOKEN = process.env.STRAPI_API_TOKEN;
   try {
     if (!req.body?.data?.name) {
       return res.status(400).json({ error: "Ürün adı zorunludur" });
@@ -78,7 +75,7 @@ router.post("/products", verifyAdmin, async (req, res) => {
     if (!req.body?.data?.productCode) {
       return res.status(400).json({ error: "Ürün kodu zorunludur" });
     }
-    if (!req.body?.data?.image?.length) {
+    if (!req.body?.data?.imageUrl) {
       return res.status(400).json({ error: "Ürün resmi zorunludur" });
     }
 
@@ -88,17 +85,26 @@ router.post("/products", verifyAdmin, async (req, res) => {
 
     res.json(response.data);
   } catch (err) {
-    //if something went wrong delete the image form cloudinary
-    const publicId = req.body?.data?.image?.public_id;
+    console.log("❌ PRODUCTS ERROR:", err.response?.data || err.message);
+    // لو Strapi فشل احذف الصورة من Cloudinary
+    const publicId = req.body?.data?.imagePublicId;
     if (publicId) {
       await cloudinary.uploader.destroy(publicId);
     }
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: err.response?.data || err.message });
   }
 });
 
-// Edit product
+// ✅ Edit product
 router.put("/products/:id", verifyAdmin, async (req, res) => {
+  const STRAPI_URL = process.env.STRAPI_URL;
+  const STRAPI_API_TOKEN = process.env.STRAPI_API_TOKEN;
+  cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET,
+  });
+
   try {
     if (!req.body?.data?.name) {
       return res.status(400).json({ error: "Ürün adı zorunludur" });
@@ -107,15 +113,17 @@ router.put("/products/:id", verifyAdmin, async (req, res) => {
       return res.status(400).json({ error: "Ürün kodu zorunludur" });
     }
 
+    // احصل على الصورة القديمة
     const oldProduct = await axios.get(
       `${STRAPI_URL}/api/products/${req.params.id}?populate=*`,
       { headers: { Authorization: `Bearer ${STRAPI_API_TOKEN}` } },
     );
 
-    const oldPublicId = oldProduct.data?.data?.attributes?.image?.public_id;
-    const newPublicId = req.body?.data?.image?.public_id;
+    const oldPublicId = oldProduct.data?.data?.imagePublicId;
+    const newPublicId = req.body?.data?.imagePublicId;
     const imageChanged = oldPublicId && oldPublicId !== newPublicId;
 
+    // احذف الصورة القديمة لو تغيرت
     if (imageChanged) {
       await cloudinary.uploader.destroy(oldPublicId);
     }
@@ -128,15 +136,17 @@ router.put("/products/:id", verifyAdmin, async (req, res) => {
 
     res.json(response.data);
   } catch (err) {
-    const newPublicId = req.body?.data?.image?.public_id;
+    console.log("❌ EDIT ERROR:", err.response?.data || err.message);
+    // لو Strapi فشل احذف الصورة الجديدة من Cloudinary
+    const newPublicId = req.body?.data?.imagePublicId;
     if (newPublicId) {
       await cloudinary.uploader.destroy(newPublicId);
     }
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: err.response?.data || err.message });
   }
 });
 
-// Login
+// ✅ Login
 router.post("/login", async (req, res) => {
   try {
     const strapiRes = await axios.post(
@@ -151,7 +161,7 @@ router.post("/login", async (req, res) => {
     const ourToken = jwt.sign(
       { email: req.body.email },
       process.env.JWT_SECRET,
-      { expiresIn: "7d" },
+      { expiresIn: "365d" },
     );
     res.json({ token: ourToken });
   } catch (err) {
@@ -159,22 +169,28 @@ router.post("/login", async (req, res) => {
   }
 });
 
-// Delete product
+// ✅ Delete product
 router.delete("/products/:id", verifyAdmin, async (req, res) => {
+  const STRAPI_URL = process.env.STRAPI_URL;
+  const STRAPI_API_TOKEN = process.env.STRAPI_API_TOKEN;
+  cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET,
+  });
   try {
-    //get the products data
+    // احصل على بيانات المنتج
     const product = await axios.get(
       `${STRAPI_URL}/api/products/${req.params.id}?populate=*`,
       { headers: { Authorization: `Bearer ${STRAPI_API_TOKEN}` } },
     );
 
-    //delete the image from the cloudinary
-    const publicId = product.data?.data?.attributes?.image?.public_id;
+    // احذف الصورة من Cloudinary
+    const publicId = product.data?.data?.imagePublicId;
     if (publicId) {
       await cloudinary.uploader.destroy(publicId);
     }
 
-    //delete the product from strapi
     const response = await axios.delete(
       `${STRAPI_URL}/api/products/${req.params.id}`,
       { headers: { Authorization: `Bearer ${STRAPI_API_TOKEN}` } },
@@ -182,7 +198,8 @@ router.delete("/products/:id", verifyAdmin, async (req, res) => {
 
     res.json(response.data);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.log("❌ DELETE ERROR:", err.response?.data || err.message);
+    res.status(500).json({ error: err.response?.data || err.message });
   }
 });
 

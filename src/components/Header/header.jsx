@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { FaArrowDown } from "react-icons/fa6";
 import { useLocation } from "react-router-dom";
-import izetLogo from "/images/izetlogo.png"
+import izetLogo from "/images/logo1.png"
 
 function Header() {
     const refMenu = useRef(null);
@@ -33,6 +33,11 @@ function Header() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    function LongOut() {
+        localStorage.removeItem("adminToken");
+        navigate("/admin/adminLogin26")
+    }
+
     const NavBar = [
         { label: "AVİZELER", to: "/avizeler" },
         { label: "GALERİ BOŞLUĞU AVİZELERİ", to: "/galeri-boslugu-avize" },
@@ -48,6 +53,11 @@ function Header() {
             <header className={`hidden lg:flex sticky top-0 z-[150] w-full flex-col bg-white font-sans transition-shadow duration-300 ${scrolled ? "shadow-md" : "shadow-sm"}`}>
                 <div className="w-full border-b border-card-border">
                     <div className="max-w-[1280px] mx-auto px-6 h-[72px] flex items-center justify-between gap-8">
+                        {token &&
+                            <button onClick={LongOut} className=" bg-primary hover:bg-primary-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors duration-200 shrink-0" >
+                                Çıkış Yap
+                            </button>
+                        }
                         <Link to="/" className="shrink-0">
                             <img src={izetLogo} alt="İzet Elektrik Logo" className="w-[130px] object-contain" />
                         </Link>
@@ -160,6 +170,7 @@ function Header() {
                 <Link to="/favorites" className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-bg transition-colors">
                     <CiHeart className="text-[20px]" />
                 </Link>
+
             </header>
 
             {toggleMenu && (
@@ -220,6 +231,7 @@ function Header() {
                                 </Link>
                             ))}
                         </div>
+
                     </div>
 
                     {[
@@ -241,6 +253,11 @@ function Header() {
                     >
                         Geliştirici
                     </Link>
+                    {token &&
+                        <button onClick={LongOut} className="mt-2 w-[95%] mx-auto block bg-primary hover:bg-primary-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors duration-200 shrink-0" >
+                            Çıkış Yap
+                        </button>
+                    }
                 </nav>
 
                 <div className="px-4 py-4 border-t border-card-border bg-bg-secondary">

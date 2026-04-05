@@ -28,64 +28,71 @@ function UrunEkle() {
         }
     }
 
-   async function handleSubmit(e) {
-    e.preventDefault();
-    setError("");
-    setSuccess(false);
-    setLoading(true);
-    try {
-        const BACKEND_URL = import.meta.env.VITE_BACKEND_URL
-        const token = localStorage.getItem("adminToken")
-        const headers = { Authorization: `Bearer ${token}` }
+    async function handleSubmit(e) {
+        e.preventDefault();
+        setError("");
+        setSuccess(false);
+        setLoading(true);
 
-        const checkCode = await axios.get(
-            `${import.meta.env.VITE_STRAPI_URL}/api/products?filters[productCode][$eq]=${productCode}`
-        );
+        try {
+            const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+            const token = localStorage.getItem("adminToken");
+            const headers = { Authorization: `Bearer ${token}` };
 
-        if (checkCode.data.data.length > 0) {
-            setError("Bu ürün kodu zaten kullanılıyor!");
-            setLoading(false);
-            return;
-        }
+            const checkCode = await axios.get(
+                `${import.meta.env.VITE_STRAPI_URL}/api/products?filters[productCode][$eq]=${productCode}`
+            );
 
-        const formatData = new FormData();
-        formatData.append("files", image);
+            if (checkCode.data.data.length > 0) {
+                setError("Bu ürün kodu zaten kullanılıyor!");
+                setLoading(false);
+                return;
+            }
 
-        const imgRes = await axios.post(
-            `${BACKEND_URL}/api/admin/upload`,
-            formatData,
-            { headers }
-        );
+            const formData = new FormData();
+            formData.append("files", image);
 
-        const imageId = imgRes.data[0].id;
+            const imgRes = await axios.post(
+                `${BACKEND_URL}/api/admin/upload`,
+                formData,
+                { headers }
+            );
 
-        await axios.post(
-            `${BACKEND_URL}/api/admin/products`,
-            {
-                data: {
-                    name,
-                    productCode,
-                    isNew,
-                    categories: selectedCategories,
-                    image: [imageId],
+            const imageUrl = imgRes.data.url;
+            const imagePublicId = imgRes.data.public_id;
+
+            await axios.post(
+                `${BACKEND_URL}/api/admin/products`,
+                {
+                    data: {
+                        name,
+                        productCode,
+                        isNew,
+                        categories: selectedCategories,
+                        imageUrl: imageUrl,           // ✅
+                        imagePublicId: imagePublicId, // ✅
+                    },
                 },
-            },
-            { headers }
-        );
+                { headers }
+            );
 
-        setSuccess(true);
-        setName("");
-        setproductCode("");
-        setSelectedCategories([]);
-        setImage(null);
-        setIsNew(false);
-    } catch (err) {
-        setError("Ürün eklenirken bir hata oluştu.");
-        console.log(err);
-    } finally {
-        setLoading(false);
+            setSuccess(true);
+            setName("");
+            setproductCode("");
+            setSelectedCategories([]);
+            setImage(null);
+            setIsNew(false);
+
+        } catch (err) {
+            setError("Ürün eklenirken bir hata oluştu.");
+            console.log(err);
+        } finally {
+            setLoading(false);
+        }
     }
-}
+
+
+
     return (
         <div className="flex flex-col md:flex-row min-h-screen bg-bg">
             <AdminSidebar />

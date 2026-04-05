@@ -22,6 +22,16 @@ function TumUrunleri() {
             .catch((err) => console.log(err));
     }, [currentPage]);
 
+    useEffect(() => {
+        axios
+            .get(`${import.meta.env.VITE_STRAPI_URL}/api/products?populate=*&pagination[pageSize]=50&pagination[page]=${currentPage}`)
+            .then((res) => {
+                console.log(res.data.data[0]) // ✅ شوف بنية أول منتج
+                setproduct(res.data.data)
+                setPageCount(res.data.meta.pagination.pageCount)
+            })
+            .catch((err) => console.log(err));
+    }, [currentPage]);
     async function handleDelete(documentId) {
         if (!window.confirm("Bu ürünü silmek istediğinize emin misiniz?")) return;
         setDeleting(documentId);
@@ -32,6 +42,9 @@ function TumUrunleri() {
                 { headers: { Authorization: `Bearer ${token}` } }
             );
             setproduct(product.filter((p) => p.documentId !== documentId));
+        } catch (error) {
+            console.log(error);
+
         } finally {
             setDeleting(null);
         }
@@ -40,11 +53,12 @@ function TumUrunleri() {
     const filtered = product.filter((item) =>
         item.productCode?.toLowerCase().includes(searchQuery.toLowerCase())
     );
+    console.log(product);
 
     return (
-        <div className="flex flex-col md:flex-row min-h-screen bg-bg">
+        <div className="flex flex-col md:flex-row min-h-screen bg-bg ">
             <AdminSidebar />
-            <div className="flex-1 p-5 md:p-8 text-body">
+            <div className="flex-1 sm:p-5 px-4 md:p-8 text-body">
                 <div className="mb-8">
                     <p className="text-sm text-muted mb-1">Yönetim</p>
                     <h1 className="font-display text-3xl font-bold text-heading">Tüm Ürünler</h1>
@@ -67,7 +81,7 @@ function TumUrunleri() {
                     </span>
                 </div>
 
-                <div className="bg-white rounded-2xl overflow-hidden border border-card-border shadow-card">
+                <div className="bg- rounded-xl overflow-x-auto  border border-card-border shadow-card">
                     <table className="w-full">
                         <thead>
                             <tr className="bg-bg-secondary border-b border-card-border">
@@ -95,7 +109,7 @@ function TumUrunleri() {
                                         <td className="py-3 px-4">
                                             <div className="w-11 h-11 rounded-xl overflow-hidden border border-card-border">
                                                 <img
-                                                    src={`${import.meta.env.VITE_STRAPI_URL}${item.image[0]?.url}`}
+                                                    src={item?.imageUrl}
                                                     className="w-full h-full object-cover"
                                                     alt={item.name}
                                                 />

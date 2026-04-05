@@ -1,6 +1,11 @@
 /* eslint-env node */
 import dotenv from "dotenv";
-dotenv.config();
+dotenv.config({
+  path:
+    process.env.NODE_ENV === "production"
+      ? ".env.production"
+      : ".env.development",
+});
 if (!process.env.JWT_SECRET) {
   console.error("❌ JWT_SECRET is missing from .env!");
   process.exit(1);
@@ -43,15 +48,10 @@ app.use("/api/admin", adminLimiter);
 
 app.use(
   cors({
-    origin: [
-      process.env.FRONTEND_URL, // https://www.izetelektrik.com
-      "http://localhost:5173", // ✅ للتطوير
-      "http://localhost:3000", // ✅ احتياطي
-    ],
+    origin: [process.env.FRONTEND_URL],
     credentials: true,
   }),
 );
-
 app.use(express.json());
 
 app.use("/api/admin", adminProxy);

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CiHeart } from "react-icons/ci";
 import { IoMdHeart } from "react-icons/io";
+import { FaWhatsapp } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 
 function CardItem({ post, onUnlike }) {
@@ -24,14 +25,20 @@ function CardItem({ post, onUnlike }) {
     }
     console.log(post);
 
+    function SendImageToWhatsApp(ImageUrl) {
+        const phone = "905376143699";
+        const message = `merhaba Urunun fiyati nekadar ${ImageUrl}`
+        const Url = `https://wa.me/${phone}/?text=${encodeURIComponent(message)}`
+        window.open(Url, "_blank", "noopener,noreferrer")
+    }
+
     return (
-        <section className="group relative flex flex-col bg-white rounded-2xl overflow-hidden border border-card-border shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 w-[280px]">
-            {/* Image */}
+        <section className="group relative flex flex-col bg-white rounded-2xl overflow-hidden border border-card-border shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 w-[300px]">
             <div className="relative overflow-hidden bg-bg-secondary h-[260px] flex items-center justify-center">
                 <img
-                    src={`${import.meta.env.VITE_STRAPI_URL}${post?.image?.[0]?.url}`}
+                    src={post?.imageUrl}
                     alt={post.name}
-                    className="w-[85%] h-[85%] object-contain transition-transform duration-500 group-hover:scale-105"
+                    className="w-[85%] h-[85%] object-contain  transition-transform duration-500 group-hover:scale-105"
                 />
                 <button
                     onClick={toggleLike}
@@ -67,9 +74,9 @@ function CardItem({ post, onUnlike }) {
                     <span className="text-primary font-bold text-base">Fiyat Al</span>
                     <Link
                         to={`/avizeler`}
-                        className="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-primary text-white hover:bg-primary-dark transition-colors duration-200"
+                        className="text-[20px] font-semibold p-2  rounded-full bg-primary text-white hover:bg-primary-dark transition-colors duration-200"
                     >
-                        İncele
+                        <FaWhatsapp onClick={() => SendImageToWhatsApp(post?.imageUrl)} />
                     </Link>
                 </div>
             </div>

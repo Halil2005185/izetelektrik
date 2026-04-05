@@ -33,9 +33,7 @@ function AdminLogin() {
     return (
         <div className="min-h-screen bg-bg flex items-center justify-center p-4">
             <div className="w-full max-w-md">
-                {/* Card */}
                 <div className="bg-white rounded-2xl shadow-card-hover border border-card-border p-8">
-                    {/* Logo */}
                     <div className="flex flex-col items-center mb-8">
                         <div className="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center mb-4 shadow-card">
                             <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -46,7 +44,6 @@ function AdminLogin() {
                         <p className="text-sm text-muted mt-1">Yönetim paneline hoş geldiniz</p>
                     </div>
 
-                    {/* Error Alert */}
                     {error && (
                         <div className="mb-5 px-4 py-3 rounded-xl text-sm flex items-center gap-2 bg-red-50 border border-red-200 text-red-600">
                             <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -57,7 +54,6 @@ function AdminLogin() {
                     )}
 
                     <form onSubmit={hadleLoginForm} className="flex flex-col gap-5">
-                        {/* Email */}
                         <div className="flex flex-col gap-1.5">
                             <label className="text-sm font-medium text-body" htmlFor="admin-email">E-posta</label>
                             <input
@@ -71,7 +67,6 @@ function AdminLogin() {
                             />
                         </div>
 
-                        {/* Password */}
                         <div className="flex flex-col gap-1.5">
                             <label className="text-sm font-medium text-body" htmlFor="admin-password">Şifre</label>
                             <input

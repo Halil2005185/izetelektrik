@@ -14,16 +14,6 @@
     "name": {
       "type": "string"
     },
-    "image": {
-      "type": "media",
-      "multiple": true,
-      "allowedTypes": [
-        "images",
-        "files",
-        "videos",
-        "audios"
-      ]
-    },
     "isNew": {
       "type": "boolean"
     },
@@ -36,6 +26,12 @@
       "target": "api::category.category"
     },
     "productCode": {
+      "type": "string"
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "imagePublicId": {
       "type": "string"
     }
   }
