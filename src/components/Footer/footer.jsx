@@ -1,6 +1,6 @@
 import { FaWhatsapp, FaInstagram, FaFacebook } from "react-icons/fa6";
 import { Link } from "react-router-dom";
-import izetLogo from "/images/izetlogo.png"
+import izetLogo from "/images/logo1white.png"
 
 function Footer() {
     const d = new Date();
@@ -10,13 +10,13 @@ function Footer() {
     return (
         <footer className="bg-footer text-footer-text font-sans">
             {/* Top bar */}
-            <div className="border-b border-footer-border">
+            <div className="border-b  border-footer-border">
                 <div className="max-w-[1280px] mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-6">
                     <Link to="/">
                         <img
                             src={izetLogo}
                             alt="İzet Elektrik Logo"
-                            className="w-[160px] h-[80px] object-contain brightness-90 contrast-125"
+                            className="w-[250px] h-[100px] object-contain brightness-90 contrast-125"
                         />
                     </Link>
                     <div className="flex items-center gap-4">
@@ -24,7 +24,6 @@ function Footer() {
 
                         <a
                             aria-label="WhatsApp"
-
                             href="https://wa.me/905376143699"
                             target="_blank"
                             rel="noopener noreferrer"

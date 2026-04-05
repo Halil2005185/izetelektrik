@@ -45,7 +45,6 @@ function AdminMain() {
                     <div className="mt-2 h-0.5 w-16 rounded-full bg-primary" />
                 </div>
 
-                {/* Quick Action Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     {cards.map((card) => (
                         <Link
