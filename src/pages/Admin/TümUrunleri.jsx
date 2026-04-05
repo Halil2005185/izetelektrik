@@ -19,18 +19,22 @@ function TumUrunleri() {
                 setproduct(res.data.data)
                 setPageCount(res.data.meta.pagination.pageCount)
             })
-            .catch((err) => console.log(err));
+            .catch((err) => {
+                // console.log(err)
+            });
     }, [currentPage]);
 
     useEffect(() => {
         axios
             .get(`${import.meta.env.VITE_STRAPI_URL}/api/products?populate=*&pagination[pageSize]=50&pagination[page]=${currentPage}`)
             .then((res) => {
-                console.log(res.data.data[0]) // ✅ شوف بنية أول منتج
+                // console.log(res.data.data[0]) // ✅ شوف بنية أول منتج
                 setproduct(res.data.data)
                 setPageCount(res.data.meta.pagination.pageCount)
             })
-            .catch((err) => console.log(err));
+            .catch((err) => {
+                // console.log(err)
+            });
     }, [currentPage]);
     async function handleDelete(documentId) {
         if (!window.confirm("Bu ürünü silmek istediğinize emin misiniz?")) return;
@@ -43,7 +47,7 @@ function TumUrunleri() {
             );
             setproduct(product.filter((p) => p.documentId !== documentId));
         } catch (error) {
-            console.log(error);
+            // console.log(error);
 
         } finally {
             setDeleting(null);
@@ -53,7 +57,6 @@ function TumUrunleri() {
     const filtered = product.filter((item) =>
         item.productCode?.toLowerCase().includes(searchQuery.toLowerCase())
     );
-    console.log(product);
 
     return (
         <div className="flex flex-col md:flex-row min-h-screen bg-bg ">

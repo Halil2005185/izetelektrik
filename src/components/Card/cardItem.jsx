@@ -23,7 +23,7 @@ function CardItem({ post, onUnlike }) {
 
         setLiked(!liked)
     }
-    console.log(post);
+    // console.log(post);
 
     function SendImageToWhatsApp(ImageUrl) {
         const phone = "905376143699";

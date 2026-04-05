@@ -17,18 +17,18 @@ function UrunleriYonetDuzenlemek() {
     const [fetchLoading, setFetchLoading] = useState(true);
     const [currentImagePublicId, setCurrentImagePublicId] = useState(null); // ✅ أضف هذا
 
-
     useEffect(() => {
         axios
             .get(`${import.meta.env.VITE_STRAPI_URL}/api/categories`)
             .then((res) => setCategories(res.data.data))
-            .catch((err) => console.log(err));
+            .catch((err) => {
+                // console.log(err)
+            });
 
         axios
             .get(`${import.meta.env.VITE_STRAPI_URL}/api/products/${id}?populate=*`)
             .then((res) => {
                 const item = res.data.data;
-                console.log(item);
 
                 setName(item?.name);
                 setproductCode(item?.productCode);
@@ -40,7 +40,7 @@ function UrunleriYonetDuzenlemek() {
 
             })
             .catch((err) => {
-                console.log(err);
+                // console.log(err);
                 setFetchLoading(false);
             });
     }, [id]);
@@ -95,7 +95,7 @@ function UrunleriYonetDuzenlemek() {
 
             navigate("/admin/adminMain/TümÜrünleri");
         } catch (err) {
-            console.log(err);
+            // console.log(err);
         } finally {
             setLoading(false);
         }
