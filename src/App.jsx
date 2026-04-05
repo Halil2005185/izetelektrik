@@ -24,6 +24,7 @@ import LedAvizeler from "./pages/Avizeler/LedAvizeler/ledAvizeler";
 import KristalAvizeler from "./pages/Avizeler/KristalAvizeler/kristalAvizeler";
 import NotFound from "./pages/NotFound/notFound";
 import Developer from "./pages/Developer/developer";
+import { Analytics } from '@vercel/analytics/react';
 function App() {
   return (
     <div className="min-h-screen bg-bg text-body font-sans">
@@ -85,6 +86,7 @@ function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
+      <Analytics />
     </div >
   );
 }
