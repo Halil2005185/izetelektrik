@@ -17,7 +17,7 @@ function CardList({ categorySlug, currentPage, setPageCount }) {
                 setPageCount(res.data.meta.pagination.pageCount)
             })
             .catch(err => {
-                // console.log(err)
+                console.log(err)
             })
     }, [categorySlug, currentPage, setPageCount])
 

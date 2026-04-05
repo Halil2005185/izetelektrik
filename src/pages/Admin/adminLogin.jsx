@@ -24,7 +24,7 @@ function AdminLogin() {
             }, 1000);
         } catch (err) {
             setError("E-posta veya şifre hatalı. Lütfen tekrar deneyin.");
-            // console.log(err);
+            console.log(err);
         } finally {
             setLoading(false);
         }

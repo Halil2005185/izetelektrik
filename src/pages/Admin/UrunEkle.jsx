@@ -17,9 +17,7 @@ function UrunEkle() {
         axios
             .get(`${import.meta.env.VITE_STRAPI_URL}/api/categories`)
             .then((res) => setCategories(res.data.data))
-            .catch((err) => {
-                // console.log(err)
-            });
+            .catch((err) => console.log(err));
     }, []);
 
     function handleCategoryChange(id) {
@@ -87,7 +85,7 @@ function UrunEkle() {
 
         } catch (err) {
             setError("Ürün eklenirken bir hata oluştu.");
-            // console.log(err);
+            console.log(err);
         } finally {
             setLoading(false);
         }

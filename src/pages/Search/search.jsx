@@ -10,7 +10,7 @@ function Search() {
         axios.get(`${import.meta.env.VITE_STRAPI_URL}/api/products?populate=*&filters[name][$containsi]=${query}`)
             .then(res => setProducts(res.data.data))
             .catch(err => {
-                // console.log(err)
+                console.log(err)
             })
     }, [query])
     return (

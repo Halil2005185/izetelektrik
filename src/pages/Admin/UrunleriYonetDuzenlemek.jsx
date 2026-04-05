@@ -22,7 +22,7 @@ function UrunleriYonetDuzenlemek() {
             .get(`${import.meta.env.VITE_STRAPI_URL}/api/categories`)
             .then((res) => setCategories(res.data.data))
             .catch((err) => {
-                // console.log(err)
+                console.log(err)
             });
 
         axios
@@ -40,7 +40,7 @@ function UrunleriYonetDuzenlemek() {
 
             })
             .catch((err) => {
-                // console.log(err);
+                console.log(err);
                 setFetchLoading(false);
             });
     }, [id]);
@@ -95,7 +95,7 @@ function UrunleriYonetDuzenlemek() {
 
             navigate("/admin/adminMain/TümÜrünleri");
         } catch (err) {
-            // console.log(err);
+            console.log(err);
         } finally {
             setLoading(false);
         }
