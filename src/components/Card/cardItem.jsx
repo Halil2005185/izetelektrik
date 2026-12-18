@@ -27,7 +27,7 @@ function CardItem({ post, onUnlike }) {
 
     function SendImageToWhatsApp(ImageUrl) {
         const phone = "905376143699";
-        const message = `merhaba Urunun fiyati nekadar ${ImageUrl}`
+        const message = `merhaba Urunun fiyati nekadar ${new URL(ImageUrl, window.location.origin).href}`
         const Url = `https://wa.me/${phone}/?text=${encodeURIComponent(message)}`
         window.open(Url, "_blank", "noopener,noreferrer")
     }

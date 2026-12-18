@@ -1,18 +1,14 @@
 import { useSearchParams } from "react-router-dom"
-import { useState, useEffect } from "react"
-import axios from "axios"
+import allProducts from "../../data/products"
 import CardItem from "../../components/Card/cardItem"
 function Search() {
     const [searchParams] = useSearchParams()
-    const query = searchParams.get("q")
-    const [products, setProducts] = useState([])
-    useEffect(() => {
-        axios.get(`${import.meta.env.VITE_STRAPI_URL}/api/products?populate=*&filters[name][$containsi]=${query}`)
-            .then(res => setProducts(res.data.data))
-            .catch(err => {
-                console.log(err)
-            })
-    }, [query])
+    const query = searchParams.get("q") || ""
+    const term = query.trim().toLocaleLowerCase("tr")
+    const products = allProducts.filter(product =>
+        [product.name, product.productCode, ...product.categories.map(cat => cat.name)]
+            .some(text => text.toLocaleLowerCase("tr").includes(term))
+    )
     return (
         <div className="min-h-screen bg-bg">
             <h2 className="text-2xl font-bold text-center py-10">

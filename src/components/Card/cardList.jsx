@@ -1,28 +1,33 @@
 import CardItem from "./cardItem";
-import { useState, useEffect } from "react"
-import axios from "axios"
+import { useEffect, useRef } from "react"
+import allProducts from "../../data/products"
 import { Link } from "react-router-dom"
 
+const PAGE_SIZE = 20
+
 function CardList({ categorySlug, currentPage, setPageCount }) {
-    const [products, setProducts] = useState([])
+    const sectionRef = useRef(null)
+    const previousPage = useRef(currentPage)
+
+    const filtered = categorySlug
+        ? allProducts.filter(product => product.categories.some(cat => cat.slug === categorySlug))
+        : allProducts
+    const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
+    const products = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
 
     useEffect(() => {
-        const url = categorySlug
-            ? `${import.meta.env.VITE_STRAPI_URL}/api/products?populate=*&filters[categories][slug][$eq]=${categorySlug}&pagination[page]=${currentPage}&pagination[pageSize]=20&sort=createdAt:desc`
-            : `${import.meta.env.VITE_STRAPI_URL}/api/products?populate=*&pagination[page]=${currentPage}&pagination[pageSize]=20&sort=createdAt:desc`
+        setPageCount(pageCount)
+    }, [pageCount, setPageCount])
 
-        axios.get(url)
-            .then(res => {
-                setProducts(res.data.data)
-                setPageCount(res.data.meta.pagination.pageCount)
-            })
-            .catch(err => {
-                console.log(err)
-            })
-    }, [categorySlug, currentPage, setPageCount])
+    // Sayfa değişince ürün listesinin başına kaydır (ilk açılışta değil)
+    useEffect(() => {
+        if (previousPage.current === currentPage) return
+        previousPage.current = currentPage
+        sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+    }, [currentPage])
 
     return (
-        <section className="w-[90%] max-w-[1280px] mx-auto py-16">
+        <section ref={sectionRef} className="w-[90%] max-w-[1280px] mx-auto py-16 scroll-mt-6 lg:scroll-mt-20">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
                 <div>
                     <p className="text-primary font-semibold text-sm tracking-widest uppercase mb-1">Koleksiyonumuz</p>
