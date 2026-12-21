@@ -105,6 +105,8 @@ router.put("/products/:id", verifyAdmin, async (req, res) => {
     api_secret: process.env.CLOUDINARY_API_SECRET,
   });
 
+  let uploadedPublicId = null; // صورة جديدة رُفعت لهذا التعديل فقط
+
   try {
     if (!req.body?.data?.name) {
       return res.status(400).json({ error: "Ürün adı zorunludur" });
@@ -121,12 +123,7 @@ router.put("/products/:id", verifyAdmin, async (req, res) => {
 
     const oldPublicId = oldProduct.data?.data?.imagePublicId;
     const newPublicId = req.body?.data?.imagePublicId;
-    const imageChanged = oldPublicId && oldPublicId !== newPublicId;
-
-    // احذف الصورة القديمة لو تغيرت
-    if (imageChanged) {
-      await cloudinary.uploader.destroy(oldPublicId);
-    }
+    if (newPublicId && newPublicId !== oldPublicId) uploadedPublicId = newPublicId;
 
     const response = await axios.put(
       `${STRAPI_URL}/api/products/${req.params.id}`,
@@ -134,13 +131,21 @@ router.put("/products/:id", verifyAdmin, async (req, res) => {
       { headers: { Authorization: `Bearer ${STRAPI_API_TOKEN}` } },
     );
 
+    // احذف الصورة القديمة بعد نجاح الحفظ فقط
+    if (oldPublicId && oldPublicId !== newPublicId) {
+      try {
+        await cloudinary.uploader.destroy(oldPublicId);
+      } catch (cloudErr) {
+        console.log("Cloudinary cleanup error:", cloudErr.message);
+      }
+    }
+
     res.json(response.data);
   } catch (err) {
     console.log("❌ EDIT ERROR:", err.response?.data || err.message);
     // لو Strapi فشل احذف الصورة الجديدة من Cloudinary
-    const newPublicId = req.body?.data?.imagePublicId;
-    if (newPublicId) {
-      await cloudinary.uploader.destroy(newPublicId);
+    if (uploadedPublicId) {
+      await cloudinary.uploader.destroy(uploadedPublicId);
     }
     res.status(500).json({ error: err.response?.data || err.message });
   }
@@ -161,7 +166,7 @@ router.post("/login", async (req, res) => {
     const ourToken = jwt.sign(
       { email: req.body.email },
       process.env.JWT_SECRET,
-      { expiresIn: "365d" },
+      { expiresIn: "7d" },
     );
     res.json({ token: ourToken });
   } catch (err) {
